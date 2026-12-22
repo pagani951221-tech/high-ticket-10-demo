@@ -8,15 +8,14 @@
 <a class="skip" href="#rate">跳到問問看</a>
 <header><a class="brand" href="#top">永安鐘錶行</a><nav aria-label="主選單"><a href="#train">機芯怎麼走</a><a href="#rate">對時間</a><a class="go" href="#rate">問問看</a></nav></header>
 <main>
-<section class="hero" id="top"><canvas id="mv" role="img" aria-label="放大的機芯，齒輪互相咬合，指針走的是現在的時間"></canvas><h1>錶在走，<br>人在修。</h1><div class="b"><p class="now" id="now">00:00:00</p><p>永安鐘錶行，在台中西屯路二段。畫面上的齒輪照真的比例咬合，走的就是現在的時間。</p></div></section>
-<section class="tall train" id="train"><div class="pin"><canvas id="line" role="img" aria-label="一排齒輪，從發條一路傳到指針"></canvas><ol id="cap"></ol></div></section>
-<section class="ph"><img src="https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" alt="用鑷子修理手錶機芯" loading="lazy"></section>
-<section class="rate" id="rate"><form id="f" onsubmit="return false"><h2>對一次時間，<br>隔天再看。</h2><p>晚上對準手機的時間，隔天同一時間再看差幾秒。</p>
+<section class="hero" id="top"><canvas id="mv" role="img" aria-label="放大的立體機芯，齒輪互相咬合，走的是現在的時間"></canvas><h1>永安<br>鐘錶行</h1><div class="b"><p class="now" id="now">00:00:00</p><p>鐘錶修理，台中西屯路二段 44 號。右邊的齒輪照真的齒數咬合，走的是現在的時間。</p></div></section>
+<section class="tall train" id="train"><div class="pin"><canvas id="line" role="img" aria-label="鏡頭靠近機芯，從發條一路看到錶面"></canvas><svg id="lead" aria-hidden="true"><line/><circle r="4"/></svg><ol id="cap"></ol></div></section>
+<section class="rate" id="rate"><form id="f" onsubmit="return false"><h2>量量看一天差幾秒</h2><p>晚上對準手機的時間，隔天同一時間再看差幾秒。</p>
   <p class="num" aria-live="polite"><b id="sec"></b><span id="fs"></span></p><label for="s">每天差多少秒</label><input id="s" type="range" min="-90" max="90" value="-25"><dl class="out"><div><dt>一星期</dt><dd id="wk"></dd></div><div><dt>一個月</dt><dd id="mo"></dd></div></dl>
   <div class="cols"><div><fieldset><legend>哪一種</legend><div id="c1"></div></fieldset><fieldset><legend>還有什麼狀況</legend><div id="c2"></div></fieldset></div><div><p class="slip" id="slip"></p><div class="act"><button type="button" class="btn" id="copy">複製這段話</button><a class="btn b2" href="tel:0423130838">打 04-2313-0838</a></div><p class="ok" id="ok" role="status"></p><p class="fine">機械錶每天差幾秒到十幾秒很常見，配戴姿勢和溫度也會影響。差很多、或突然變了，就拿來給師傅看。</p></div></div></form></section>
-<section class="dont"><h2>進水了，先別開。</h2><ul><li>不要用吹風機。熱氣會把水氣推得更裡面。</li><li>不要轉龍頭。齒輪一動，水會跟著跑。</li><li>面朝下放，盡快送修。拖越久越容易生鏽。</li></ul></section>
+<section class="dont"><img src="https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1788125856799-20f4b0023947?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:900px) 100vw, 40vw" alt="用鑷子修理手錶機芯" loading="lazy"><div><h2>手錶進水</h2><p>先不要打開，也不要自己吹乾。</p><ul><li>不要用吹風機，熱氣會把水氣推進去。</li><li>不要轉龍頭，齒輪一動，水會跟著跑。</li><li>錶面朝下放，盡快拿去修。放越久越容易生鏽。</li></ul></div></section>
 </main>
 <footer><h2>永安鐘錶行</h2><dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=永安鐘錶行+台中市西屯區西屯路二段44號">台中市西屯區西屯路二段 44 號</a></dd></div><div><dt>電話</dt><dd><a href="tel:0423130838">04-2313-0838</a></dd></div></dl><p class="fine">嘿皮製作的示範網站，非店家官方網站。營業時間請打電話確認。機芯為示意圖。照片來自 Unsplash（vanishing_point_images），為示意，不是店裡的師傅。</p></footer>
 
-<script src="kit.js"></script><script src="site.js"></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
+<script src="kit.js"></script><script src="site.js"></script><script src="scene.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
 </body></html>

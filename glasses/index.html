@@ -9,16 +9,16 @@
 <header><a class="brand" href="#top">大有堂</a><nav aria-label="主選單"><a href="#eye">眼睛怎麼看</a><a href="#fit">試鏡框</a><a class="go" href="#fit">問問看</a></nav></header>
 <main>
 <section class="hero" id="top"><div class="chart blur" id="chart"><h1>大有堂</h1><p>光學眼鏡</p><p>台中西區林森路</p><p>一九六號</p></div>
-  <div id="spec" aria-hidden="true"><div class="lens"><div class="in"></div></div><div class="lens"><div class="in"></div></div><svg id="fr" viewBox="-250 -110 500 220"></svg></div>
-  <p class="hint">把眼鏡移過去，就看清楚了。</p></section>
+  <canvas id="lens" aria-hidden="true"></canvas>
+  <p class="hint">移動眼鏡看看</p></section>
 <section class="tall eye" id="eye"><div class="pin"><canvas id="ray" role="img" aria-label="光線穿過鏡片和眼睛，焦點慢慢移到視網膜上"></canvas><ol id="cap"></ol></div></section>
-<section class="ph"><img src="https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" alt="一副眼鏡放在桌上" loading="lazy"></section>
-<section class="fit" id="fit"><h2>鏡腳裡面，<br>藏著一串數字。</h2><p class="code"><span id="k1"></span><i>□</i><span id="k2"></span><i>-</i><span id="k3"></span></p><svg id="big" viewBox="-330 -150 660 300" role="img" aria-label="照你選的尺寸畫出來的鏡框"></svg>
+<section class="prep"><img src="https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1658690299170-bf1c6f8e312f?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:900px) 100vw, 46vw" alt="一副眼鏡放在桌上" loading="lazy"><div><h2>來配眼鏡前</h2><dl><dt>現在戴的那副帶著</dt><dd>壞了也帶，可以量出原本的度數。</dd><dt>隱形眼鏡先拿下來</dt><dd>記得帶盒子和保養液。要停戴多久，打電話時先問。</dd><dt>平常都看多遠</dt><dd>開車、電腦、看書的距離不一樣，鏡片也不一樣。</dd><dt>15 歲以下第一次配</dt><dd>先給眼科醫師檢查。</dd></dl></div></section>
+<section class="fit" id="fit"><h2>鏡腳上的尺寸怎麼看</h2><p class="code"><span id="k1"></span><i>□</i><span id="k2"></span><i>-</i><span id="k3"></span></p><div class="big"><canvas id="big" role="img" aria-label="照你選的尺寸做出來的立體鏡框，可以左右轉"></canvas><b class="dm"></b><b class="dm"></b><b class="dm"></b></div>
   <form id="f" onsubmit="return false"><div class="three"><div><label for="a">鏡片寬</label><input id="a" type="range" min="40" max="58" value="49"></div><div><label for="b">鼻橋寬</label><input id="b" type="range" min="14" max="26" value="22"></div><div><label for="c">鏡腳長</label><input id="c" type="range" min="130" max="155" step="5" value="145"></div></div>
   <div class="cols"><div><fieldset><legend>框型</legend><div id="c1"></div></fieldset><fieldset><legend>顏色</legend><div id="c2"></div></fieldset><fieldset><legend>要配什麼</legend><div id="c3"></div></fieldset></div>
   <div><p class="slip" id="slip"></p><div class="act"><button type="button" class="btn" id="copy">複製這段話</button><a class="btn b2" href="tel:0911802116">打 0911-802-116</a></div><p class="ok" id="ok" role="status"></p><p class="fine">拿現在戴得最舒服的那副，看鏡腳內側的數字，單位是公釐。總寬是估算，實際還是要戴上去看。</p></div></div></form></section>
 </main>
 <footer><h2>大有堂光學眼鏡</h2><dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=大有堂光學眼鏡+台中市西區林森路196號">台中市西區林森路 196 號</a></dd></div><div><dt>電話</dt><dd><a href="tel:0911802116">0911-802-116</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dayou.optique/">dayou.optique</a></dd></div></dl><p class="fine">嘿皮製作的示範網站，非店家官方網站。營業時間請打電話確認。眼睛不舒服或視力突然改變，請先看眼科。照片來自 Unsplash（molnj），為示意，不是店裡的商品。</p></footer>
 
-<script src="kit.js"></script><script src="site.js"></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
+<script src="kit.js"></script><script src="site.js"></script><script src="scene.js" defer></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
 </body></html>

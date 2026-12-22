@@ -3,5 +3,6 @@
 照片：Unsplash 免費授權，直接引用 images.unsplash.com，攝影：molnj（1658690299170-bf1c6f8e312f）
 其他字體：Google Fonts（SIL OFL）
 平滑捲動：Lenis（MIT）
+立體畫面：three.js（MIT）
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製

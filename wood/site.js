@@ -1,38 +1,8 @@
-// 年輪：每個角度有固定的凹凸，所以點到哪裡都算得出是第幾圈
-const gf=a=>.07*Math.sin(a+1)+.05*Math.sin(2*a+.6)+.022*Math.sin(5*a+2)+.012*Math.sin(9*a)+.006*Math.sin(23*a),ST=17;
-const rad=[0];for(let i=1;i<160;i++)rad.push(rad[i-1]+ST*(.62+.4*Math.sin(i*.9)*Math.sin(i*.37)+.35*Math.abs(Math.sin(i*.21))));
-let im,CX,CY,K,sel=28,cur=rad[28];const rg=$('#rings');
-const rs=stage(rg,{max:1.5,size(w,h){const m=w<900;CX=m?w*.62:w*.66;CY=m?h*.6:h*.53;K=m?.72:Math.max(1,w/1440);const q=m?1:.75,W=Math.ceil(w*q),H=Math.ceil(h*q);im=document.createElement('canvas');im.width=W;im.height=H;const c=im.getContext('2d'),D=c.createImageData(W,H),d=D.data;let j=0;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x/q-CX,dy=y/q-CY,a=Math.atan2(dy,dx),v=Math.hypot(dx,dy)*(1+gf(a))/K;let i=Math.min(158,v/ST|0);while(i<158&&rad[i+1]<v)i++;while(i&&rad[i]>v)i--;const u=(v-rad[i])/(rad[i+1]-rad[i]),l=u*u*u*u*(.55+.35*Math.sin(i*1.7)**2),n=(Math.sin(a*420+Math.sin(v*.05)*3)*.5+Math.sin(x*12.9898+y*78.233)*.5)*5,b=1-Math.min(.16,v*.00012),rr=Math.max(0,1-v/190)*.14;d[j++]=(224-l*92-rr*90)*b+n;d[j++]=(188-l*104-rr*120)*b+n;d[j++]=(140-l*96-rr*110)*b+n;d[j++]=255}c.putImageData(D,0,0);
-  // 乾裂紋
-  c.scale(q,q);for(const[a,r0,r1,l]of[[2.5,30,620,9],[-.55,60,430,6],[1.2,90,380,5],[-2.2,220,760,6]]){c.fillStyle='rgba(58,30,12,.72)';c.beginPath();const P=[];for(let i=0;i<=20;i++){const u=i/20,r=lerp(r0,r1,u)*K,b=a+Math.sin(u*9+a)*.018;P.push([CX+Math.cos(b)*r,CY+Math.sin(b)*r,l*Math.sin(u*Math.PI)**.7*.5,b])}P.forEach(([x,y,e,b])=>c.lineTo(x-Math.sin(b)*e,y+Math.cos(b)*e));P.reverse().forEach(([x,y,e,b])=>c.lineTo(x+Math.sin(b)*e,y-Math.cos(b)*e));c.fill()}},
- draw(x,w,h,t){x.drawImage(im,0,0,w,h);cur=RM?rad[sel]:lerp(cur,rad[sel],.18);const g=rad[sel+1]-rad[sel];x.strokeStyle='#6A2A0C';x.lineWidth=Math.max(5,g*K*.72);x.beginPath();for(let i=0;i<=180;i++){const a=i/180*Math.PI*2,r=(cur+g*.5)*K/(1+gf(a));x.lineTo(CX+Math.cos(a)*r,CY+Math.sin(a)*r)}x.closePath();x.stroke()}});
-const pick=e=>{const r=rg.getBoundingClientRect(),dx=e.clientX-r.left-CX,dy=e.clientY-r.top-CY,v=Math.hypot(dx,dy)*(1+gf(Math.atan2(dy,dx)))/K;let i=rad.findIndex(q=>q>v)-1;sel=clamp(i,0,157);$('#yr').textContent=sel+1;rs.redraw()};rg.addEventListener('pointermove',pick);rg.addEventListener('pointerdown',pick);$('#yr').textContent=sel+1;
+// 斷面、剖板、桌子的立體畫面在 scene.js（原始碼 ../_src/wood.js）
+const ST4=[['原木','樹皮裡面，一圈是一年。'],['剖成板','剖開以後疊起來，中間墊木條通風，放到乾。沒乾透就做，桌子會翹。'],['拼成桌面','裁直，挑顏色和紋路，排好順序再拼。'],['裝鐵腳','上油，鎖鐵腳。螺絲孔要留一點空隙，木頭漲縮才不會裂。']];
+$('#cap').innerHTML=ST4.map(([a,b])=>`<li><h2>${a}</h2><p>${b}</p></li>`).join('');
 
-// 原木 → 板 → 桌面 → 裝鐵腳。x 長、y 高、z 寬
-const ST4=[['一段木頭','樹皮裡面，每一圈都是一年。'],['剖成板','一片一片剖開，再放著等它乾。急不得，沒乾透以後會翹。'],['拼成桌面','挑紋路，排順序，讓木頭看起來像本來就長在一起。'],['裝上鐵腳','鐵撐住重量，木頭留給手摸。']];$('#cap').innerHTML=ST4.map(([a,b])=>`<li><h2>${a}</h2><p>${b}</p></li>`).join('');
-const N=9,TH=11,RR=N*TH/2;let sp=0;
-function build(x,w,h,p){const m=w<900,s=m?w/330:Math.min(w/480,h/300),yaw=lerp(-.75,.62,ease(clamp(p/3.2))),pit=lerp(.32,.5,ease(clamp(p-1))),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sq=Math.sin(pit),ox=m?w*.5:w*.62,oy=m?h*.4:h*.55;
- const P=(X,Y,Z)=>{const a=X*cy-Z*sy,b=X*sy+Z*cy;return[ox+a*s,oy-(Y*cp-b*sq)*s*1,b*cp+Y*sq]};
- const e1=ease(clamp(p-.25)*1),e2=ease(clamp(p-1.25)),e3=ease(clamp(p-2.25)),B=[];
- for(let i=0;i<N;i++){const y0=(i-(N-1)/2)*TH,ch=Math.sqrt(Math.max(60,RR*RR-y0*y0)),k=i-2,use=k>=0&&k<5;let L=130,W=ch,T=TH/2,X=0,Y=y0*(1+e1*1.15),Z=0,al=1;if(use){const e=ease(clamp(e2*1.5-k*.1));W=lerp(ch,17,e);T=lerp(TH/2-e1*.6,3.6,e);Y=lerp(Y,30,e);Z=lerp(0,(k-2)*34.2,e);L=lerp(130,125,e)}else{al=1-e2;Y+=(i<2?-1:1)*e2*70}B.push({X,Y,Z,L,W,T,al,y0,wood:1,i})}
- if(e3>0){const d=(1-e3)*-120;for(const s1 of[-1,1]){for(const s2 of[-1,1])B.push({X:s1*98,Y:-27+d,Z:s2*62,L:4,W:4,T:52,al:e3,iron:1});B.push({X:s1*98,Y:-77+d,Z:0,L:4,W:66,T:3,al:e3,iron:1});B.push({X:s1*98,Y:23+d*.6,Z:0,L:4,W:66,T:3,al:e3,iron:1})}}
- // 影子
- const g=lerp(-RR-12-e1*46,-82,e2);x.fillStyle=`rgba(42,28,18,${.13+.05*e2})`;x.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>x.lineTo(...P(a*135,g,b*lerp(56,92,e2)).slice(0,2)));x.fill();
- B.forEach(b=>b.d=P(b.X,b.Y,b.Z)[2]+(b.wood&&e2>.5?1e3:0));B.sort((a,b)=>a.d-b.d);
- for(const b of B){if(b.al<.02)continue;x.globalAlpha=b.al;const q=(i,j,k)=>P(b.X+i*b.L,b.Y+j*b.T,b.Z+k*b.W),F=(v,c,st)=>{x.beginPath();v.forEach(a=>x.lineTo(a[0],a[1]));x.closePath();x.fillStyle=c;x.fill();if(st){x.strokeStyle=st;x.lineWidth=1;x.stroke()}};
-  const top=[q(-1,1,-1),q(1,1,-1),q(1,1,1),q(-1,1,1)],fz=[q(-1,-1,1),q(1,-1,1),q(1,1,1),q(-1,1,1)],sd=sy>0?1:-1,fx=[q(sd,-1,-1),q(sd,-1,1),q(sd,1,1),q(sd,1,-1)];
-  if(b.iron){F(top,'#4A4D51');F(fz,'#2C2E30');F(fx,'#1D1F21');continue}
-  const bark=1-e1,mixc=(a,c,t)=>`rgb(${a.map((v,i)=>v+(c[i]-v)*t|0)})`,tn=[0,10,-8,6,-4,8,-10,4,0][b.i];F(fz,mixc([176+tn,122+tn,74+tn],[92,62,40],bark),'rgba(60,30,10,.35)');F(top,mixc([206+tn,154+tn,100+tn],[108,76,50],bark),'rgba(60,30,10,.35)');
-  // 板面木紋
-  x.save();x.beginPath();top.forEach(a=>x.lineTo(a[0],a[1]));x.clip();x.strokeStyle=`rgba(100,54,20,${.42*(1-bark)})`;x.lineWidth=1.3;for(let r=0;r<7;r++){x.beginPath();for(let j=0;j<=22;j++){const u=j/11-1,z=(r/3-1)*.9,v=z+.2*Math.sin(u*2.3+b.i*1.9)*(1-Math.abs(z))*(r%2?1:-1);x.lineTo(...q(u,1,v).slice(0,2))}x.stroke()}x.restore();
-  F(fx,'#DDB27E','rgba(60,30,10,.4)');x.save();x.beginPath();fx.forEach(a=>x.lineTo(a[0],a[1]));x.clip();x.strokeStyle='rgba(110,60,24,.6)';x.lineWidth=1.4;for(let r=5;r<RR+6;r+=6){x.beginPath();for(let j=0;j<=30;j++){const a=j/30*Math.PI*2;x.lineTo(...P(b.X+sd*b.L,b.Y+Math.sin(a)*r-b.y0,b.Z+Math.cos(a)*r*1.02).slice(0,2))}x.stroke()}x.restore()}x.globalAlpha=1}
-stage($('#saw'),{max:1.5,draw(x,w,h){const p=RM?3.3:prog($('.make'))*3.7;sp=RM?p:lerp(sp,p,.14);x.clearRect(0,0,w,h);build(x,w,h,sp);const k=RM?0:Math.min(3,Math.round(p));$$('#cap li').forEach((l,j)=>l.classList.toggle('on',j==k))}});
-
-let cl=180,cd=85;const seats=(l,d,n)=>{const e=d>=80?1:0,s=Math.floor(l/60);return{s,e,max:s*2+e*2}};
-const pl=stage($('#plan'),{draw(x,w,h){const L=+$('#l').value,D=+$('#d').value,n=+$('#n').value;cl=RM?L:lerp(cl,L,.16);cd=RM?D:lerp(cd,D,.16);const v=h>w,k=Math.min((v?h:w)*.82/Math.max(300,cl+140),(v?w:h)*.8/Math.max(230,cd+150));x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2+(v?20:0));if(v)x.rotate(Math.PI/2);x.scale(k,k);const {s,e,max}=seats(L,D,n);let r=Math.min(n,max);const en=e&&(r>s*2||r%2)?(r%2?1:Math.min(2,r-s*2>0?2:0)):0;const side=r-en,a=Math.ceil(side/2),b=side-a,ch=(X,Y,A)=>{x.save();x.translate(X,Y);x.rotate(A);x.fillStyle='rgba(42,28,18,.18)';x.beginPath();x.roundRect(-19,-15,46,44,9);x.fill();x.fillStyle='#2C2E30';x.beginPath();x.roundRect(-22,-22,44,42,8);x.fill();x.fillStyle='#A3733F';x.beginPath();x.roundRect(-22,-28,44,9,4);x.fill();x.restore()};
- for(const[c,q]of[[a,-1],[b,1]])for(let i=0;i<c;i++)ch((i-(c-1)/2)*Math.min(75,cl/c),q*(cd/2+16),q<0?0:Math.PI);if(en>0)ch(-cl/2-16,0,-Math.PI/2);if(en>1)ch(cl/2+16,0,Math.PI/2);
- x.save();x.shadowColor='rgba(42,28,18,.4)';x.shadowBlur=26*k;x.shadowOffsetY=12*k;x.fillStyle='#B98249';x.beginPath();x.roundRect(-cl/2,-cd/2,cl,cd,4);x.fill();x.restore();x.save();x.beginPath();x.roundRect(-cl/2,-cd/2,cl,cd,4);x.clip();for(let i=0;i<5;i++){x.fillStyle=['#C08A50','#B47C43','#C6915A','#B98249','#BF8850'][i];x.fillRect(-cl/2,-cd/2+i*cd/5,cl,cd/5);x.strokeStyle='rgba(90,48,16,.35)';x.lineWidth=.8;for(let r=0;r<5;r++){x.beginPath();for(let j=0;j<=24;j++){const u=j/24;x.lineTo(-cl/2+u*cl,-cd/2+(i+.12+r*.19)*cd/5+Math.sin(u*7+i*2+r*.5)*1.7)}x.stroke()}}x.restore();x.restore()}});
+const seats=(l,d,n)=>{const e=d>=80?1:0,s=Math.floor(l/60);return{s,e,max:s*2+e*2}};
 $('#c1').innerHTML=chips('a',['鐵腳','木腳','還沒決定']);$('#c2').innerHTML=chips('b',['餐廳','客廳','書房','辦公室、店面']);
-let write;const go=()=>{const n=+$('#n').value,l=+$('#l').value,d=+$('#d').value,{max}=seats(l,d,n),kg=Math.round(l*d*4*.00065);$('#vn').textContent=n+' 位';$('#vl').textContent=l;$('#vd').textContent=d;$('#say').textContent=max>=n?`坐得下 ${n} 位，最多 ${max} 位。桌面大約 ${kg} 公斤。`:`這個長度最多坐 ${max} 位，再長一點比較剛好。`;pl.redraw();write?.()};go();
+let write;const go=()=>{const n=+$('#n').value,l=+$('#l').value,d=+$('#d').value,{max}=seats(l,d,n),kg=Math.round(l*d*4*.00065);$('#vn').textContent=n+' 位';$('#vl').textContent=l;$('#vd').textContent=d;$('#say').textContent=max>=n?`坐得下 ${n} 位，最多 ${max} 位。桌面大約 ${kg} 公斤。`:`這個長度最多坐 ${max} 位，再長一點比較剛好。`;write?.()};go();
 write=slip(()=>`您好，想問原木桌。\n尺寸：長 ${$('#l').value} × 寬 ${$('#d').value} 公分，平常 ${$('#n').value} 個人坐\n放在：${picked('b')[0]}\n桌腳：${picked('a')[0]}\n請問什麼時候方便過去看木頭？謝謝！`);$('#f').addEventListener('input',go);
