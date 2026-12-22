@@ -55,7 +55,7 @@ export function fholeTex(){const w=108,h=196,D=new Float32Array(w*h),sp=[];
 function noiseTex(){const n=256,B=new Uint8Array(n*n*4);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n*n*4;i++)B[i]=r()*255;const t=new T.DataTexture(B,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
 
 // 木頭：年輪、虎紋、漆色都在顯示卡上算，不用圖檔，靠多近都清楚
-export const U={nz:{value:null},fh:{value:null},open:{value:0}};
+export const U={nz:{value:null},fh:{value:null},open:{value:0},vt:{value:0},vk:{value:0}}; // vt、vk＝面板、背板現在鼓起來多少公釐
 const GL=`varying vec3 vO;varying float vE;varying vec2 vS;uniform sampler2D nz,fh;uniform float open;
 float ns(vec2 p){return texture2D(nz,p/256.).r;}
 float fb(vec2 p){return ns(p)*.5+ns(p*2.1+7.)*.3+ns(p*4.3+31.)*.2;}
@@ -84,7 +84,7 @@ const BODY={
  pernam:`float g=fb(vec2(vO.x*.05,vO.y*2.+vO.z*3.));diffuseColor.rgb=mix(vec3(.16,.028,.008),vec3(.36,.082,.02),g);`,
  hair:`float g=ns(vec2(vO.x*.02,vO.y*22.));diffuseColor.rgb=mix(vec3(.62,.57,.46),vec3(.93,.90,.82),g);`};
 function wood(kind,o={}){const m=new T.MeshPhysicalMaterial({roughness:.5,clearcoat:.9,clearcoatRoughness:.13,envMapIntensity:1,...o});if(kind=='top'||kind=='raw')m.alphaToCoverage=true;
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float edge;varying vec3 vO;varying float vE;varying vec2 vS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vE=edge;vS=uv;').replace('#include <uv_vertex>','#include <uv_vertex>');
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float vt,vk;attribute float edge;varying vec3 vO;varying float vE;varying vec2 vS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vE=edge;vS=uv;'+({top:'transformed.z+=vt*M;',raw:'transformed.z+=vt*M;',back:'transformed.z+=vk*M;',rawback:'transformed.z+=vk*M;'}[kind]||'').replace('M','(smoothstep(5.,58.,edge)-.34)*(1.+.3*cos(position.y*.022))')).replace('#include <uv_vertex>','#include <uv_vertex>');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+GL).replace('#include <color_fragment>','{'+BODY[kind]+'}')
      .replace('#include <clearcoat_normal_fragment_begin>',`#include <clearcoat_normal_fragment_begin>
 #ifdef USE_CLEARCOAT
@@ -159,8 +159,8 @@ export function build(lite){U.nz.value=noiseTex();U.fh.value=fholeTex();
     seg([x0,0,z0],[sx(i,327),327,sz(i,325)+SR[i]+.2]);seg([x0,0,z0],[xt,-58,zt]);seg([sx(i,327),327,sz(i,325)+SR[i]+.2],[pg[2]*-1.5+(i-1.5)*1.6,pg[1],pz[pi]+3.6]);
     const co=new T.CylinderGeometry(4.3,4.3,5,20,1);co.rotateZ(PI/2);co.translate((i-1.5)*1.4,pg[1],pz[pi]);add(str,co,SM[i]);
     const wr=new T.CylinderGeometry(SR[i]+.22,SR[i]+.22,22,10);wr.translate(0,-46,0);const w=add(str,wr,new T.MeshStandardMaterial({color:['#8c1d2f','#1d5a4c','#1f3f86','#8c1d2f'][i],roughness:.6}));w.position.set(lerp(x0,xt,46/58),0,lerp(z0,zt,46/58)-.0);
-    const P=[],I=[],D=[];for(let k=0;k<=40;k++){const Y=lerp(0,325,k/40);for(const s of[-1,1]){P.push(sx(i,Y),Y,sz(i,Y)+SR[i]+.15);D.push(s*sin(PI*k/40))}if(k){const a=k*2-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
-    const m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{a:{value:0},c:{value:new T.Color(i==3?'#fff2cf':'#f4f6f8')}},vertexShader:'attribute float q;uniform float a;varying float v;void main(){v=q;gl_Position=projectionMatrix*modelViewMatrix*vec4(position+vec3(q*a*2.6,0.,0.),1.);}',fragmentShader:'uniform vec3 c;uniform float a;varying float v;void main(){gl_FragColor=vec4(c,.42*min(1.,a*3.));\n#include <colorspace_fragment>\n}'});
+    const P=[],I=[],D=[];for(let k=0;k<=40;k++){const Y=lerp(0,325,k/40);for(const s of[-1,1]){P.push(sx(i,Y),Y,sz(i,Y)+SR[i]+.15);D.push(s)}if(k){const a=k*2-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
+    const m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{a:{value:0},s:{value:1},c:{value:new T.Color(i==3?'#fff2cf':'#f4f6f8')}},vertexShader:'attribute float q;uniform float a,s;varying float v;void main(){v=q;float y=position.y/325.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position+vec3(y<s?q*a*2.6*sin(3.14159*y/s):0.,0.,0.),1.);}',fragmentShader:'uniform vec3 c;uniform float a;varying float v;void main(){gl_FragColor=vec4(c,.42*min(1.,a*3.));\n#include <colorspace_fragment>\n}'});
     const g=geo(P,I,{q:[D,1]}),b=new T.Mesh(g,m);b.visible=false;b.frustumCulled=false;str.add(b);blur.push(b)}
   return{V,L,blur,mats:{eb,silver,gold,ivory},bow:bow({eb,silver,ivory},add)}}
 
