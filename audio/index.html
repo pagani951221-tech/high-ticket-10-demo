@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>頂端音響｜台中南屯文心南五路（示範網站）</title><meta name="description" content="頂端音響示範網站：看得見的低音、聲波有多長、自己排喇叭和座位的位置。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#room">跳到問問看</a>
+<header><a class="brand" href="#top">頂端音響</a><nav aria-label="主選單"><a href="#air">看聲波</a><a href="#room">排位置</a><a class="go" href="#room">問問看</a></nav></header>
+<main>
+<section class="hero" id="top"><canvas id="cone" role="img" aria-label="一顆很大的低音單體，跟著音樂前後推動"></canvas>
+  <h1>低音，<br>看得見。</h1><div class="b"><button class="btn" id="play" aria-pressed="false">放一段來聽</button><p>頂端音響，在台中南屯文心南五路。音盆可以直接按下去。</p></div></section>
+<section class="tall air" id="air"><div class="pin"><canvas id="dots" role="img" aria-label="空氣裡的點跟著聲波擠在一起又散開，頻率越高，波越短"></canvas><div class="read"><p><b id="hz">40</b>Hz</p><p class="wl">一個波長 <span id="wl">8.6</span> 公尺</p></div><ol id="cap"></ol></div></section>
+<section class="ph"><img src="https://images.unsplash.com/photo-1772475329864-e30a2f1278c0?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1772475329864-e30a2f1278c0?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1772475329864-e30a2f1278c0?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" alt="客廳裡的一對落地喇叭" loading="lazy"></section>
+<section class="say"><h2>喇叭只做一半，<br>另一半是房間。</h2><ul><li><b>地板太硬</b>聲音彈來彈去，一塊地毯就差很多。</li><li><b>喇叭貼牆</b>低音會變多，也會變糊。往前拉一點再聽。</li><li><b>座位貼牆</b>低音最容易在牆邊堆起來。人往前坐，聲音會乾淨些。</li></ul></section>
+<section class="room" id="room"><div class="plan"><canvas id="plan" role="img" aria-label="你家聆聽空間的平面圖，標出喇叭和座位"></canvas></div>
+  <form id="f" onsubmit="return false"><h2>排一次你家的位置</h2><div class="two"><div><label for="rw">寬 <b id="vw"></b> 公尺</label><input id="rw" type="range" min="2.4" max="8" step=".1" value="3.8"></div><div><label for="rd">深 <b id="vd"></b> 公尺</label><input id="rd" type="range" min="3" max="10" step=".1" value="5.2"></div></div>
+  <dl class="out"><div><dt>兩支喇叭相距</dt><dd id="o1"></dd></div><div><dt>人坐在喇叭前方</dt><dd id="o2"></dd></div><div><dt>最容易轟轟叫的低音</dt><dd id="o3"></dd></div></dl>
+  <fieldset><legend>平常聽什麼</legend><div id="c1"></div></fieldset><fieldset><legend>想做什麼</legend><div id="c2"></div></fieldset>
+  <p class="slip" id="slip"></p><div class="act"><button type="button" class="btn" id="copy">複製這段話</button><a class="btn b2" href="tel:0424752111">打 04-2475-2111</a></div><p class="ok" id="ok" role="status"></p><p class="fine">用等邊三角形和房間長度估算，是擺位的起點，實際還是要用耳朵聽。</p></form></section>
+</main>
+<footer><h2>頂端音響</h2><dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=頂端音響+台中市南屯區文心南五路一段203號">台中市南屯區文心南五路一段 203 號 1 樓</a></dd></div><div><dt>電話</dt><dd><a href="tel:0424752111">04-2475-2111</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/JOHOaudio">JOHOaudio</a></dd></div></dl><p class="fine">嘿皮製作的示範網站，非店家官方網站。營業時間請打電話確認。聲音是網頁即時合成的，不是任何一首歌。照片來自 Unsplash（___atmos），為示意，不是店裡的器材。</p></footer>
+
+<script src="kit.js"></script><script src="site.js"></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
+</body></html>

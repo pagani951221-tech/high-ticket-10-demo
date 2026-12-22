@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>怡鉉林提琴｜台中南屯大進街（示範網站）</title>
+<meta name="description" content="怡鉉林提琴示範網站：畫面上的四條弦可以拉、可以撥。台中市南屯區大進街 15 號。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#ask">跳到聯絡</a>
+<header><a class="brand" href="#top">怡鉉林提琴</a><nav aria-label="主選單"><a href="#inside">琴的裡面</a><a href="#size">選尺寸</a><a class="go" href="#ask">問問看</a></nav></header>
+<main>
+<section class="hero" id="top">
+  <canvas id="v" role="img" aria-label="一把橫放的小提琴，四條弦碰到就會振動"></canvas>
+  <div class="t"><h1>拉一下，<br>聽聽看。</h1></div>
+  <div class="b"><p>怡鉉林提琴，在台中南屯大進街。滑過畫面上的弦就會動，按住再拉就有聲音。</p>
+    <div class="keys" role="group" aria-label="撥弦"><button data-s="0">G<small>最低</small></button><button data-s="1">D</button><button data-s="2">A</button><button data-s="3">E<small>最高</small></button></div></div>
+</section>
+
+<section class="tall inside" id="inside"><div class="pin">
+  <div class="stack" aria-hidden="true" id="stack"></div>
+  <ol class="cap"><li><h2>面板在振動</h2><p>多半用雲杉。弦的力量經過琴橋傳下來，整片木頭跟著動。</p></li><li><h2>音柱在傳遞</h2><p>一根小木棒，沒有上膠，只靠前後夾住。位置差一點，聲音就會變。</p></li><li><h2>背板在回應</h2><p>多半用楓木，和側板圍成一個音箱，把聲音推出去。</p></li></ol>
+</div></section>
+
+<section class="photo"><img src="https://images.unsplash.com/photo-1617544517229-23e2b19e1972?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1617544517229-23e2b19e1972?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1617544517229-23e2b19e1972?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" alt="手握著琴弓" loading="lazy"><h2 class="rise">聲音變了，<br>是琴在跟你說。</h2></section>
+
+<section class="signs"><h2>這幾種狀況，<br>帶來給人看一下。</h2><ul id="signs"></ul></section>
+
+<section class="size" id="size">
+  <div class="l"><h2>手臂多長，<br>琴就多大。</h2><p>手臂往側邊伸直，從脖子量到手掌中間。小朋友會長大，換琴之前再量一次。</p>
+    <label for="arm" class="n"><b id="cm">52</b> 公分</label><input id="arm" type="range" min="34" max="64" value="52"><p class="res" aria-live="polite">先試 <strong id="fr">1/2</strong></p>
+    <p class="fine">這是常見的參考對照，肩寬、手指長度也有關係，還是要到店裡實際夾琴。</p></div>
+  <div class="row" id="row" aria-hidden="true"></div>
+</section>
+
+<section class="ask" id="ask"><h2>把狀況寫好，<br>打電話就不用想。</h2>
+  <form id="f" onsubmit="return false"><fieldset><legend>想問什麼</legend><div id="c1"></div></fieldset><fieldset><legend>哪一種琴</legend><div id="c2"></div></fieldset>
+  <p class="slip" id="slip"></p><div class="act"><button type="button" class="btn" id="copy">複製這段話</button><a class="btn b2" href="tel:0424715208">打 04-2471-5208</a></div><p class="ok" id="ok" role="status"></p></form></section>
+</main>
+<footer><p class="big">怡鉉林</p><dl><div><dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=怡鉉林提琴+台中市南屯區大進街15號">台中市南屯區大進街 15 號</a></dd></div><div><dt>電話</dt><dd><a href="tel:0424715208">04-2471-5208</a></dd></div><div><dt>時間</dt><dd>週一到週六 10:00–22:00，週日休息</dd></div></dl>
+<p class="fine">嘿皮製作的示範網站，非店家官方網站。營業時間取自 Google 地圖，以店家公告為準。照片來自 Unsplash（Andrea Zanenga），為示意，不是店裡的琴。</p></footer>
+<script src="kit.js"></script><script src="site.js"></script><script src="lenis.min.js"></script><script src="smooth.js"></script><script src="perf.js"></script>
+</body></html>
