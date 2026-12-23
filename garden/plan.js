@@ -1,0 +1,27 @@
+// 平面圖：樹、石頭、水池都是先從正上方算好的圖，照公分擺
+{const c=$('#plan'),SZ=PLAN,I={},vis={},ink='#20251D',IT=['步道','石頭','青苔','水','楓樹','松樹','竹子','草皮','砂','燈'];let W=900,D=600,ok=0,old='';
+  const draw=(x,w,h,t,dt)=>{if(!ok)return;const e=RM?1:1-Math.exp(-dt*9),on=picked('i'),go=(a,b)=>Math.abs(b-a)<.004*Math.max(1,b)?b:a+(b-a)*e;W=go(W,+$('#yw').value*100);D=go(D,+$('#yd').value*100);IT.forEach(n=>{const g=on.includes(n)?1:0;vis[n]=go(vis[n]??g,g)});const sig=[w,h,W,D,c.width,...IT.map(n=>vis[n])].join();if(sig==old)return;old=sig;x.clearRect(0,0,w,h);
+    const sm=w<700,m=sm?58:104,k=Math.min((w-m*1.5)/W,(h-(sm?150:270))/(D+70)),X=(w-W*k)/2+m*.2,Y=(h-(D+70)*k)/2+(sm?30:34),u=Math.min(W,D,900)/700,P=(a,b)=>[X+a*W*k,Y+b*D*k],dpr=c.width/w;
+    const pat=(n,cm,a=0)=>{const i=I[n],p=i.p??=x.createPattern(i,'repeat');p.setTransform(new DOMMatrix().translate(X,Y).rotate(a).scale(cm*k/i.width));return p},spr=(n,a,b,s=1,r=0,al=1)=>{if(al<.004)return;const[p,q]=Array.isArray(a)?a:P(a,b),i=I[n],z=SZ[n]*s*k*(.86+.14*al);x.save();x.globalAlpha=al;x.translate(p,q);r&&x.rotate(r);x.drawImage(i,-z/2,-z*i.height/i.width/2,z,z*i.height/i.width);x.restore()};
+    const blob=(a,b,rx,ry,sd)=>{const[p,q]=P(a,b);x.beginPath();for(let i=0;i<=90;i++){const v=i/90*Math.PI*2,r=1+.055*Math.sin(v*3+sd)+.035*Math.sin(v*5+sd*2.1)+.012*Math.sin(v*11+sd);x.lineTo(p+Math.cos(v)*rx*r*k,q+Math.sin(v)*ry*r*k)}x.closePath();return[p,q]},lay=(al,f)=>{if(al<.004)return;x.save();x.globalAlpha=al;f();x.restore()};
+    // 院子外面：房子這一側是木平台
+    x.save();x.shadowColor='rgba(32,37,29,.34)';x.shadowBlur=26*dpr;x.shadowOffsetX=10*dpr;x.shadowOffsetY=12*dpr;x.fillStyle='#8a7a66';x.fillRect(X,Y,W*k,(D+70)*k);x.restore();x.fillStyle=pat('deck',200);x.fillRect(X,Y+D*k,W*k,70*k);let G=x.createLinearGradient(0,Y+D*k,0,Y+(D+14)*k);G.addColorStop(0,'rgba(20,14,10,.0)');G.addColorStop(1,'rgba(20,14,10,.0)');
+    x.save();x.beginPath();x.rect(X,Y,W*k,D*k);x.clip();x.fillStyle=pat('soil',260);x.fillRect(X,Y,W*k,D*k);x.fillStyle='rgba(196,176,146,.34)';x.fillRect(X,Y,W*k,D*k);
+    lay(vis['砂'],()=>{const r=Math.min(320*u,W*.36);const[p,q]=blob(.27,.40,r,r*.86,1.3);x.fillStyle=pat('sand',200);x.fill();x.lineWidth=3*k;x.strokeStyle='rgba(90,76,58,.5)';x.stroke();x.clip();const f=11*k;for(let i=0,R=r*1.15*k;R>40*u*k;R-=f,i++){x.beginPath();x.ellipse(p,q,R,R*.8,0,0,7);x.lineWidth=f*.34;x.strokeStyle='rgba(112,102,88,.34)';x.stroke();x.beginPath();x.ellipse(p+f*.3,q+f*.3,R,R*.8,0,0,7);x.strokeStyle='rgba(255,255,255,.55)';x.stroke()}});
+    lay(vis['草皮'],()=>{blob(.70,.72,W*.33,D*.33,4.1);x.save();x.translate(2.5*k,3.5*k);x.fillStyle='rgba(28,24,14,.45)';x.fill();x.restore();x.fillStyle=pat('lawn',200);x.fill();x.fillStyle='rgba(150,175,70,.10)';x.fill()});
+    [[.14,.24,1.1,0],[.27,.15,.9,1.3],[.09,.47,.8,2.6],[.87,.2,1.15,4],[.95,.38,.8,5.2]].forEach(([a,b,s,r])=>spr('moss',a,b,s*u*1.15,r,vis['青苔']));
+    spr('pond',.72,.36,u*1.12,0,vis['水']);
+    // 步道：大約 62 公分踩一塊
+    {const n=Math.max(3,Math.round(D/62));for(let i=0;i<n;i++){const f=i/(n-1||1),b=.95-f*.86;spr('step'+i%3,.5+Math.min(.17,150/W)*Math.sin(f*5.6),b,1,((i*2.4)%.7)-.35,vis['步道'])}}
+    spr('rocks',.28,.40,Math.max(.5,u*1.1),0,vis['石頭']);x.restore();
+    // 圍籬
+    {const i=I.fence,s=200*k,H=s*i.height/i.width;x.save();G=x.createLinearGradient(0,Y,0,Y+75*k);G.addColorStop(0,'rgba(24,18,12,.42)');G.addColorStop(1,'rgba(24,18,12,0)');x.fillStyle=G;x.fillRect(X,Y,W*k,75*k);G=x.createLinearGradient(X,0,X+90*k,0);G.addColorStop(0,'rgba(24,18,12,.40)');G.addColorStop(1,'rgba(24,18,12,0)');x.fillStyle=G;x.fillRect(X,Y,90*k,D*k);const run=L=>{for(let a=0;a<L;a+=s){const z=Math.min(s,L-a);x.drawImage(i,0,0,i.width*z/s,i.height,a,-H*.62,z+.5,H)}};x.save();x.translate(X,Y);run(W*k);x.restore();x.save();x.translate(X,Y+D*k);x.rotate(-Math.PI/2);run(D*k);x.restore();x.save();x.translate(X+W*k,Y);x.rotate(Math.PI/2);run(D*k);x.restore();x.restore()}
+    [[.57,.2],[.38,.86],[.93,.9]].forEach(([a,b])=>spr('lantern',a,b,Math.min(.9,u*1.5),0,vis['燈']));
+    {const n=Math.max(1,Math.round(W*.42/215));for(let i=0;i<n;i++)spr('bamboo',[X+(165+i*215)*k*Math.min(1,W/500),Y+66*k*Math.min(1,D/400)],0,Math.min(1,W/500),i%2?Math.PI*.04:-.05,vis['竹子'])}
+    spr('pine',.85,.62,clamp(u*.95,.34,1.15),0,vis['松樹']);spr('maple',.22,.70,clamp(u*.95,.32,1.15),0,vis['楓樹']);
+    // 尺寸
+    const f=sm?20:27,L=(a,b,p,q)=>{x.beginPath();x.moveTo(a,b);x.lineTo(p,q);x.stroke()};x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=1.6;x.font=`600 ${f}px "Garden Ming","Noto Serif TC",serif`;x.textAlign='center';x.textBaseline='middle';const y=Y-(sm?26:44),l=X-(sm?24:42),n1=Math.round(W/100)+' 公尺',n2=Math.round(D/100)+' 公尺',g1=x.measureText(n1).width/2+12,g2=x.measureText(n2).width/2+12,mx=X+W*k/2,my=Y+D*k/2;
+    L(X,y,mx-g1,y);L(mx+g1,y,X+W*k,y);L(X,y-7,X,y+7);L(X+W*k,y-7,X+W*k,y+7);x.fillText(n1,mx,y+1);L(l,Y,l,my-g2);L(l,my+g2,l,Y+D*k);L(l-7,Y,l+7,Y);L(l-7,Y+D*k,l+7,Y+D*k);x.save();x.translate(l,my);x.rotate(-Math.PI/2);x.fillText(n2,0,1);x.restore();
+    x.font=`500 ${sm?15:17}px "Noto Sans TC",sans-serif`;const tw=x.measureText('房子這一側').width;x.fillStyle='#EFEEE9';x.fillRect(X+W*k-tw-20,Y+(D+35)*k-15,tw+20,30);x.fillStyle=ink;x.fillText('房子這一側',X+W*k-tw/2-10,Y+(D+35)*k+1)};
+  const S=stage(c,{draw,size:()=>{old=''},max:2});$('#f').addEventListener('input',()=>S.redraw());
+  near(c,()=>Promise.all([document.fonts.load('600 27px "Garden Ming"','公尺0123456789'),...Object.keys(SZ).map(n=>{const i=I[n]=new Image();i.src=`m/p/${n}.webp`;return i.decode()})]).then(()=>{ok=1;c.classList.add('ready');S.redraw()}))}

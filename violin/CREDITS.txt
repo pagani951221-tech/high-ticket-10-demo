@@ -3,8 +3,8 @@
 照片：Unsplash 免費授權，直接引用 images.unsplash.com，攝影：Andrea Zanenga（1617544517229-23e2b19e1972）
 其他字體：Google Fonts（SIL OFL）
 平滑捲動：Lenis（MIT）
-立體畫面：three.js（MIT）
-實拍燈光和材質：Poly Haven，CC0：brown_photostudio_02
+小提琴的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
+環境光：Poly Haven，CC0：studio_small_09
 四條弦的單音：VSCO 2 Community Edition 真人錄音，CC0
 曲子：巴哈第二號無伴奏小提琴組曲〈阿勒曼德〉真人錄音，Wikimedia Commons，CC0
 店名、地址、電話：Google 地圖，2026-12-22 核對

@@ -1,5 +1,0 @@
-import * as T from 'three';import{build,shade,U}from'./model.js';import{studio}from'./light.js';
-const t0=performance.now(),r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
-const s=new T.Scene();studio(r,s);const m=build();s.add(m.V);const sh=shade();s.add(sh);m.bow.position.set(300,20,82.6);s.add(m.bow);window.T_=performance.now()-t0;
-window.view=(t,az,el,roll,d,ex=0,bow=1,f=28)=>{const c=new T.PerspectiveCamera(f,innerWidth/innerHeight,10,6000),p=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),T0=new T.Vector3(...t);c.position.copy(T0).addScaledVector(p,d);c.up.set(Math.sin(roll),Math.cos(roll),0);c.lookAt(T0);m.bow.visible=!!bow;sh.visible=!ex;U.open.value=Math.min(1,ex*3);
- const L=m.L;L.top.position.z=ex*120;for(const k of['neck','fit','str'])L[k].position.z=ex*230;L.back.position.z=-ex*110;r.shadowMap.needsUpdate=true;r.render(s,c);return r.info.render};

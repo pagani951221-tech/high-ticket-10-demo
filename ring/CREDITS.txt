@@ -1,9 +1,5 @@
-福器飾物工作室 示範網站
-
-照片：Unsplash 免費授權，直接引用 images.unsplash.com，攝影：tahliaclaire（1624585179018-25699030cb8f）
-其他字體：Google Fonts（SIL OFL）
-平滑捲動：Lenis（MIT）
-立體畫面：three.js（MIT）
-實拍燈光和材質：Poly Haven，CC0：studio_small_09、wood_table_worn、oak_veneer_01、bark_brown_02
-店名、地址、電話：Google 地圖，2026-12-22 核對
-圖形、動畫與程式：自製
+戒指和工具的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用，不是店家作品。
+材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
+焊接照片：Unsplash，tahliaclaire（Unsplash License）
+字型：Cactus Classical Serif、Noto Sans TC（SIL OFL 1.1）
+平滑捲動：Lenis 1.3.32（MIT）

@@ -23,3 +23,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:spa
 @media(max-width:700px){nav a:not(.go){display:none}}
 .ph{position:relative;height:100vh;height:100svh;overflow:clip}.ph img{width:100%;height:100%;object-fit:cover}
 footer dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:40px 0}footer dt{font-size:15px;opacity:.78}footer dd{margin:0;font-size:20px;font-weight:700}footer dd a{display:inline-block;min-height:44px;line-height:44px}footer .fine{opacity:.82;max-width:52em}
+
+.hero p{text-wrap:balance}p{text-wrap:pretty}
+
+.go{white-space:nowrap;font-variant-numeric:tabular-nums}

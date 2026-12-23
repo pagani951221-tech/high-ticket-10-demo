@@ -10,3 +10,4 @@ var write;size();
 write=slip(()=>{const s=$$('#signs [aria-pressed=true]').map(b=>b.dataset.v),q=picked('q')[0];return`您好，想問${q}。\n琴種：${picked('k')[0]}`+(picked('k')[0]=='小提琴'&&/買|租/.test(q)?`，手臂量起來 ${$('#arm').value} 公分，大概是 ${fr}`:'')+(s.length?`\n狀況：${s.join('、')}`:'')+'\n請問什麼時候方便帶過去？謝謝！'});
 $('#arm').addEventListener('input',size);$('#f').addEventListener('change',write);
 $('#signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');$('[name=q][value=調整維修]').checked=true;write()}});
+steps($('#inside'),$('#mv'),$$('.cap li'),i=>'m/'+(i+1));
