@@ -1,5 +1,4 @@
 /* 照片版共用。--n＝幕數減一；--bh＝下面那條說明的高度，0 就是說明疊在照片上 */
-@view-transition{navigation:auto}
 .show{position:relative;height:calc(100vh + var(--n)*62vh);height:calc(100svh + var(--n)*62svh);display:flex;flex-direction:column}
 #svc{position:absolute;top:62vh;top:62svh}
 /* 多出來的 60px 藏在畫面下面，手機網址列收起來時才不會露出縫 */

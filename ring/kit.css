@@ -29,6 +29,5 @@ footer dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;mar
 .go{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* 立體版、照片版的切換條 */
-@view-transition{navigation:auto}
 .swb{display:flex;align-items:center;gap:4px;height:44px;padding:0 var(--g);background:#1C1E1C;color:#C9CCC6;font:500 14px/1.5 var(--sans);letter-spacing:.04em}.swb span{padding-right:10px}nav.swb a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;line-height:1.5;text-decoration:none}.swb a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.swb :focus-visible{outline-color:#fff;outline-offset:-4px}
 .swb+header{position:sticky;margin-bottom:-74px}
