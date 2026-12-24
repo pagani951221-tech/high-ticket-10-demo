@@ -36,3 +36,15 @@ footer{background:#14191A;color:#DDE2E1;padding:clamp(70px,8vw,120px) var(--g) 3
 .eyes ol{grid-template-columns:1fr;gap:48px}.see{font-size:112px}.nums{grid-template-columns:repeat(3,1fr);gap:14px}.nums b{font-size:19vw}.cols{grid-template-columns:1fr;gap:10px;margin-top:30px}.bench{padding:26px 10px}#fr text{font-size:7px}#fr .n{font-size:9px}}
 @media(min-width:701px) and (max-aspect-ratio:1/1){.s0 .ink{font-size:25cqw}.s1 .ink,.s3 .ink{font-size:20cqw}.s2 .ink,.s4 .ink{font-size:16cqw}.eyes ol{gap:56px}.eyes li{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;align-items:center}.eyes svg{grid-column:2;grid-row:1/4}#fr text{font-size:5px}#fr .n{font-size:7px}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.show{--bh:92px}.say p{font-size:16px;line-height:1.6}.say{height:60px}.chart button{grid-template-rows:42px auto;min-width:76px;font-size:16px;padding:2px 0;gap:2px}.chart i{width:42px;height:42px}.chart :nth-child(1) i{--e:40px}.chart :nth-child(2) i{--e:32px}.chart :nth-child(3) i{--e:24px}.chart :nth-child(4) i{--e:18px}.chart span{border-width:2px;padding:0}}
+/* 首屏：店名放大，躲在店裡的東西後面。.fg 是同一張照片，只留前面的東西（cut.webp），疊在字上面 */
+.s0 .fg img{-webkit-mask:url(cut.webp) var(--p)/cover no-repeat;mask:url(cut.webp) var(--p)/cover no-repeat}
+.wall>.s0 .ink{animation:rise 1.2s .15s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;translate:0 18%}}
+/* 第一幕已經有大店名，左上角的先收起來 */
+.brand{transition:opacity .3s,visibility .3s}body:has(.wall>.s0.on) .brand{opacity:0;visibility:hidden}
+.say .who strong{display:block;font-size:30px;font-weight:900;line-height:1.25}.say .who span{display:block}
+@media(max-aspect-ratio:1/1){.s0 .fg img{-webkit-mask:url(cut-m.webp) var(--m,var(--p))/cover no-repeat;mask:url(cut-m.webp) var(--m,var(--p))/cover no-repeat}.say .who strong{font-size:28px}.say .who{line-height:1.5}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.say .who strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.wall>.s0 .ink{animation:none}}
+.s0 .ink{left:0;right:0;text-align:center;font-size:min(27cqw,50cqh);top:calc(74px + 2cqh)}
+@media(max-aspect-ratio:1/1){.s0 .ink{top:calc(70px + 6cqh);font-size:31cqw}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.s0 .ink{font-size:50cqh;top:62px}}

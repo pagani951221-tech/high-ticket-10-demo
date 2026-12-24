@@ -31,3 +31,15 @@ footer{background:#1A100A;color:#E6DACB;padding:clamp(70px,8vw,120px) var(--g) 3
 .tb{grid-template-columns:1fr;background:none}.floor{position:relative;height:calc(86vw + 50px)}.table,.ch,.pt,.dim{margin-top:25px}.tb form{padding:44px var(--g) 64px}.how img{height:60vw;min-height:300px}.how ol{grid-template-columns:1fr 1fr;gap:26px 18px}.dim{font-size:17px}}
 @media(min-width:701px) and (max-aspect-ratio:1/1){.ink{font-size:20cqw}.s0 .ink{font-size:24cqw}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.show{--bh:104px}.say{height:80px}.say p{font-size:15px;line-height:1.6}.pls{height:72px}}
+/* 首屏：店名放大，躲在店裡的東西後面。.fg 是同一張照片，只留前面的東西（cut.webp），疊在字上面 */
+.s0 .fg img{-webkit-mask:url(cut.webp) var(--p)/cover no-repeat;mask:url(cut.webp) var(--p)/cover no-repeat}
+.wall>.s0 .ink{animation:rise 1.2s .15s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;translate:0 18%}}
+/* 第一幕已經有大店名，左上角的先收起來 */
+.brand{transition:opacity .3s,visibility .3s}body:has(.wall>.s0.on) .brand{opacity:0;visibility:hidden}
+.say .who strong{display:block;font-size:30px;font-weight:900;line-height:1.25}.say .who span{display:block}
+@media(max-aspect-ratio:1/1){.s0 .fg img{-webkit-mask:url(cut-m.webp) var(--m,var(--p))/cover no-repeat;mask:url(cut-m.webp) var(--m,var(--p))/cover no-repeat}.say .who strong{font-size:28px}.say .who{line-height:1.5}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.say .who strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.wall>.s0 .ink{animation:none}}
+.s0 .ink{--f:min(27cqw,44cqh);left:0;right:0;text-align:center;font-size:var(--f);top:calc(63cqh - 7.7cqw - var(--f)*.86)}
+@media(max-aspect-ratio:1/1){.s0 .ink{--f:min(30cqw,34cqh);top:calc(50cqh - var(--f)*.9)}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.s0 .ink{--f:32cqh}}
