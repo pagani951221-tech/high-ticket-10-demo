@@ -1,7 +1,7 @@
 :root{--bg:#D3EBE6;--ink:#0A3231;--key:#C2410C;--chip:#fff;--b2:#fff;--sans:"Noto Sans TC",system-ui,sans-serif;--head:"Fish Round","Noto Sans TC",sans-serif;--hw:700;--r:99px;--g:clamp(20px,4.4vw,72px)}
 @font-face{font-family:"Fish Round";src:url(fonts/FishRound.woff2) format("woff2");font-display:swap}
 h2{font-size:clamp(34px,4.4vw,70px)}
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;background:#BFE3DE}
+.hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:600px;overflow:clip;background:#BFE3DE}
 #water{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}#water.ready{opacity:1}#water{touch-action:pan-y}#water.ready+h1{color:transparent}
 h1{white-space:nowrap;position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:min(31vw,74vh);line-height:1;color:#0B5152;letter-spacing:.02em}
 .hero p{position:absolute;z-index:3;bottom:clamp(24px,5vh,56px);font-weight:500;pointer-events:none}.hero h1{pointer-events:none}.hero .l{left:var(--g);font:700 clamp(24px,2.6vw,40px)/1.4 var(--head)}.hero .r{right:var(--g);max-width:21em;background:rgba(211,235,230,.86);padding:14px 20px;border-radius:24px}

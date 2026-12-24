@@ -1,0 +1,16 @@
+/* 照片版共用。--n＝幕數減一；--bh＝下面那條說明的高度，0 就是說明疊在照片上 */
+@view-transition{navigation:auto}
+.show{position:relative;height:calc(100vh + var(--n)*62vh);height:calc(100svh + var(--n)*62svh);display:flex;flex-direction:column}
+#svc{position:absolute;top:62vh;top:62svh}
+/* 多出來的 60px 藏在畫面下面，手機網址列收起來時才不會露出縫 */
+.wall{position:sticky;top:0;flex:none;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--w,#777)}.scene.on{visibility:visible}
+.scene img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--p,50% 50%);color:transparent}
+.ink{position:absolute;margin:0;line-height:1.08;letter-spacing:0;white-space:nowrap;color:var(--k,#fff)}.ink span{display:inline-block}
+/* 照片亮的地方剛好在字後面時，墊一層淡淡的影子：--sh 給漸層 */
+.ink{isolation:isolate}.ink::before{content:"";position:absolute;z-index:-1;inset:-1.6em -100cqw -3em;background:var(--sh,none)}
+.fx{position:absolute;inset:0}.leaf{position:absolute;overflow:hidden;will-change:transform}.hole{position:absolute;inset:0;will-change:transform,clip-path}
+.base{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.say>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.say>.on{opacity:1;visibility:visible;transition:opacity .5s .35s}
+.go2{display:flex;gap:6px}.go2 button{min-width:44px;min-height:50px;padding:0 18px;border:0;background:none;color:inherit;font-weight:700;cursor:pointer}
+@media(max-aspect-ratio:1/1){.show{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.scene img{object-position:var(--m,var(--p,50% 50%))}}

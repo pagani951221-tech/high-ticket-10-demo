@@ -7,3 +7,9 @@
 環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+一只懷錶掛在鏈子上，後面是秋天的路: https://images.unsplash.com/photo-1509048191080-d2984bad6ae5
+鏤空的錶面，看得到裡面金色的齒輪和發條: https://images.unsplash.com/photo-1570570026471-86415ad50a9b
+機芯近拍，大大小小的齒輪咬在一起: https://images.unsplash.com/photo-1646724810360-abfa1bb76d6d
+手錶放在石頭上，旁邊都是水滴: https://images.unsplash.com/photo-1614164185128-e4ec99c436d7

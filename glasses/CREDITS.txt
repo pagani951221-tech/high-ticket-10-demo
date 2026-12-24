@@ -7,3 +7,10 @@
 環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+玳瑁色的圓框眼鏡放在淺色桌面上: https://images.unsplash.com/photo-1603578119639-798b8413d8d7
+一副半框眼鏡放在白色的書上: https://images.unsplash.com/photo-1574258495973-f010dfbb5371
+眼睛的近照，看得到藍綠色的虹膜: https://images.unsplash.com/photo-1494869042583-f6c911f04b4c
+隔著眼鏡看電腦螢幕，鏡片裡是清楚的，外面是糊的: https://images.unsplash.com/photo-1504639725590-34d0984388bd
+書上放著蘋果，旁邊有色鉛筆和字母積木: https://images.unsplash.com/photo-1503676260728-1c00da094a0b

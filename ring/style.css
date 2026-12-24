@@ -3,7 +3,7 @@
 h2{font-size:clamp(40px,6vw,96px)}
 .shot{position:relative;overflow:clip;background:#B9BFC4}.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* 首屏：照片滿高靠右，字在左邊的底色上 */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 64vw;height:100vh;height:100svh;min-height:600px}.hero .shot{order:2;touch-action:pan-y;cursor:grab}.hero .shot:active{cursor:grabbing}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 64vw;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:600px}.hero .shot{order:2;touch-action:pan-y;cursor:grab}.hero .shot:active{cursor:grabbing}
 .hero .tx{align-self:end;padding:0 24px clamp(36px,8vh,84px) var(--g)}h1{font-size:clamp(44px,6.1vw,112px);line-height:1.22}.hero p{margin-top:26px;max-width:21em;font-weight:500}
 /* 五個步驟：左邊是步驟，右邊是影片 */
 .make{height:620vh}.make .pin{display:grid;grid-template-columns:minmax(0,1fr) 64vw}.make .shot{order:2;cursor:pointer}.make video{opacity:0;transition:opacity .4s}.make video.on{opacity:1}

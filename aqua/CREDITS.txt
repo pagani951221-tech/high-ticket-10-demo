@@ -7,3 +7,10 @@
 石頭、材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+一隻橘白色的金魚往右邊游: https://images.unsplash.com/photo-1668862347626-70a980820f06
+金魚在一串串氣泡中間游: https://images.unsplash.com/photo-1592072467526-0506c6530493
+窗邊一個高高的玻璃缸，裡面有好幾隻金魚: https://images.unsplash.com/photo-1573405652561-8642544388f3
+種滿水草的魚缸，水面上浮著葉子: https://images.unsplash.com/photo-1691387824643-227cc84127cf
+一隻藍身體、紅尾巴的鬥魚停在玻璃缸裡: https://images.unsplash.com/photo-1537801528273-77cbf9ee609b

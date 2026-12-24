@@ -1,0 +1,29 @@
+:root{--bg:#DADCE0;--ink:#182238;--key:#182F63;--chip:#F1F2F4;--b2:#F1F2F4;--sans:"Noto Sans TC",system-ui,sans-serif;--head:"Noto Serif TC",serif;--hw:500;--r:0;--g:clamp(20px,4.4vw,72px);--cloth:repeating-linear-gradient(45deg,#ffffff0b 0 2px,#0000 2px 5px),#1B2440}
+h2{font-size:clamp(38px,5vw,80px)}
+.show{--bh:150px}
+.ink{font:500 13cqw/1.1 var(--head)}
+/* 剪刀剪開的地方在中間，店做的事分在兩邊 */
+.s0{--w:#1D2427}.s0 .ink{inset:auto 0 calc(60px + 9cqh);height:9cqw;font-size:8.2cqw}.s0 .ink span{position:absolute;left:var(--g);top:0}.s0 .ink span+span{left:auto;right:var(--g)}
+.s1{--w:#626364}.s1 .ink{left:var(--g);bottom:calc(60px + 5cqh)}
+.s2{--w:#5F5D59}.s2 .ink{right:var(--g);bottom:calc(60px + 5cqh)}
+.s3{--w:#1C2024;--sh:linear-gradient(#0b0f1a00,#0b0f1a70 34%)}.s3 .ink{right:var(--g);bottom:calc(60px + 5cqh)}
+.s4{--w:#5E6872;--sh:linear-gradient(#0b0f1a00,#0b0f1a80 34%)}.s4 .ink{left:var(--g);bottom:calc(60px + 5cqh)}
+/* 換場：兩片布和粉線 */
+.half{position:absolute;inset:0;will-change:transform}.chalk{position:absolute;inset:0}.chalk svg{position:absolute;inset:0;width:100%;height:100%}.chalk path{fill:none;stroke:#F7F6F0;stroke-linecap:round}
+/* 門襟：一排西裝扣，選到的那顆縫上線 */
+.base{display:grid;grid-template-columns:1fr auto;gap:4vw;align-items:center;padding:0 var(--g);background:var(--cloth);color:#EDEFF4}.base::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed #ffffff5c}
+.say{position:relative;height:66px}.say p{font-size:20px;font-weight:500;line-height:1.65}
+.bts{display:flex;gap:clamp(14px,2.6vw,44px)}.bts button{display:grid;justify-items:center;gap:6px;min-width:76px;padding:0;border:0;background:none;color:#D5DAE6;font:500 19px/1.3 var(--head);cursor:pointer}.bts svg{width:62px;height:62px;overflow:visible;transition:transform .5s cubic-bezier(.16,1,.3,1)}.bts .th{stroke:#F0E9D8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s .15s}.bts [aria-pressed=true]{color:#fff}.bts [aria-pressed=true] svg{transform:rotate(45deg)}.bts [aria-pressed=true] .th{stroke-dashoffset:0}.bts :focus-visible{outline-color:#fff}
+@media(hover:hover){.bts button:hover svg{transform:rotate(20deg)}.bts [aria-pressed=true]:hover svg{transform:rotate(45deg)}}
+/* 粉筆畫的順序 */
+.sew{padding:clamp(80px,9vw,150px) var(--g);background:var(--cloth);color:#EDEFF4}.sew ol{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;margin-top:clamp(30px,4vw,64px)}.sew svg{width:100%;max-width:300px;height:auto}.sew path{fill:none;stroke:#F2F1EA;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.sew .d{stroke-dasharray:8 9;stroke-width:2.4;opacity:.75}.sew b{display:block;margin-top:14px;font:500 clamp(28px,2.4vw,38px)/1.3 var(--head)}.sew p{margin-top:8px}.sew p span{display:inline!important}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.sew .k{stroke-dasharray:1;animation:dr linear both;animation-timeline:view();animation-range:entry 30% cover 46%}}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* 打版圖 */
+.mk{display:grid;grid-template-columns:50vw 1fr;background:#F1F2F4;--chip:#DADFE8;--b2:#DADFE8}.paper{display:flex;align-items:flex-start;justify-content:center;padding:clamp(20px,3vw,50px);background:linear-gradient(#5C79B533 1px,#0000 1px) 0 0/100% 40px,linear-gradient(90deg,#5C79B533 1px,#0000 1px) 0 0/40px 100%,#EFE9DA}#jk{position:sticky;top:78px;width:100%;max-width:680px;height:auto;max-height:calc(100svh - 100px)}#jk .dm{fill:none;stroke:var(--key);stroke-width:2}#jk text{font:500 27px var(--sans);fill:var(--key)}
+.mk form{padding:clamp(70px,7vw,120px) var(--g) clamp(60px,6vw,100px) 4.4vw}.mk h2{font-size:clamp(36px,3.8vw,60px);margin-bottom:20px}.sw label{gap:10px;padding-left:10px}.sw svg{width:34px;height:34px;pointer-events:none}
+footer{background:var(--ink);color:#DDE1EA;padding:clamp(70px,8vw,120px) var(--g) 36px}
+@media(max-width:700px),(max-aspect-ratio:1/1){.show{--bh:228px}.base{display:block;padding:24px var(--g) 0}.say{height:68px}.say p{font-size:18px;line-height:1.6}.bts{justify-content:space-between;gap:0}.bts button{min-width:68px}.bts svg{width:58px;height:58px}
+.ink{font-size:25cqw}.s0 .ink{inset:auto auto calc(100px + 3cqh) var(--g);height:auto;font-size:16cqw;line-height:1.16}.s0 .ink span,.s0 .ink span+span{position:static;display:block}.s1 .ink,.s2 .ink,.s3 .ink,.s4 .ink{left:var(--g);right:auto;bottom:calc(60px + 2cqh)}
+.sew ol{grid-template-columns:1fr 1fr;gap:34px 20px}.sew svg{max-width:100%}.mk{grid-template-columns:1fr}.paper{padding:16px 8px 6px}.mk form{padding:40px var(--g) 64px}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.ink{font-size:20cqw}.s0 .ink{font-size:14cqw}.sew ol{gap:44px 40px}#jk{max-width:560px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.show{--bh:104px}.s0 .ink{bottom:calc(104px + 3cqh)}.say p{font-size:16px}.bts svg{width:44px;height:44px}.bts button{gap:2px;font-size:16px;min-width:64px}}

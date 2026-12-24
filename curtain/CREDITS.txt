@@ -7,3 +7,12 @@
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+挑高的客廳，落地窗掛著白色紗簾，旁邊有橘色沙發: https://images.unsplash.com/photo-1615471618985-97108e2ba478
+整面落地窗掛著白色紗簾，陽光照在地上: https://images.unsplash.com/photo-1528822855841-e8bf3134cdc9
+百葉窗透進來的光，在牆上一條一條: https://images.unsplash.com/photo-1582265214834-c02ec775947b
+灰色的布簾拉上，前面有一張白色沙發: https://images.unsplash.com/photo-1617596225496-1d9da33a144b
+人字拼的木地板，有光照在上面: https://images.unsplash.com/photo-1786020843199-9f86e68d4bb7
+陽光穿過樹葉，照在垂下來的布簾上: https://images.unsplash.com/photo-1761479152937-97ac605a5c27
+材質: https://images.unsplash.com/photo-1500382017468-9049fed747ef

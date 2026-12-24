@@ -1,7 +1,7 @@
 :root{--bg:#E4E8EC;--ink:#141A26;--key:#24407A;--chip:#F4F6F8;--b2:#F4F6F8;--sans:"Noto Sans TC",system-ui,sans-serif;--hw:700;--nu:"Barlow Condensed","Noto Sans TC",sans-serif;--r:2px;--g:clamp(20px,4.4vw,72px)}
 h2{font-size:clamp(38px,5.6vw,90px)}
 /* 首屏：手錶照片滿版，字放在左邊的空白 */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:clip;background:#C4C7CC}.mv{position:absolute;inset:0}.mv>*{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 50%;opacity:0;transition:opacity .3s}.mv .on{opacity:1}
+.hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:620px;overflow:clip;background:#C4C7CC}.mv{position:absolute;inset:0}.mv>*{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 50%;opacity:0;transition:opacity .3s}.mv .on{opacity:1}
 h1{position:absolute;left:var(--g);top:clamp(92px,14vh,150px);font-size:clamp(50px,6vw,118px);line-height:1.14}.hero .b{position:absolute;left:var(--g);bottom:clamp(24px,6vh,60px);width:min(22em,25vw);font-weight:500}.now{font:500 clamp(60px,7vw,132px)/1 var(--nu);font-variant-numeric:tabular-nums;margin-bottom:12px}
 .take{margin-top:16px;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#fff;font:700 17px/1 var(--sans,inherit);cursor:pointer;transition:transform 100ms}.take:active{transform:scale(.97)}
 /* 五段：照片在左，字在右 */

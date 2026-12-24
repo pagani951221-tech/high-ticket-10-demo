@@ -7,3 +7,11 @@
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+黑色的喇叭放在小桌子上，後面是灰白色的牆: https://images.unsplash.com/photo-1531104985437-603d6490e6d4
+喇叭近拍，看得到圓形的低音音盆: https://images.unsplash.com/photo-1545454675-3531b543be5d
+空的房間，整片木地板，沒有鋪地毯: https://images.unsplash.com/photo-1722603931789-aea8bd4f5d01
+矮櫃靠著牆，上面放著唱盤和小喇叭: https://images.unsplash.com/photo-1752867494503-4d536bc665f1
+沙發靠著後面的牆: https://images.unsplash.com/photo-1583847268964-b28dc8f51f92
+唱針放在黑膠唱片上，燈光是紅色的: https://images.unsplash.com/photo-1616681255209-368a2cd3e643

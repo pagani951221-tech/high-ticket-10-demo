@@ -7,3 +7,11 @@
 石頭、材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+耙過的白砂，紋路一圈一圈往外: https://images.unsplash.com/photo-1567372704182-ec2ea042c937
+庭園裡的木橋，下面是水池: https://images.unsplash.com/photo-1687730825818-2c8045147326
+一鏟培養土，旁邊散著深色的土: https://images.unsplash.com/photo-1416879595882-3373a0480b5b
+澆水壺灑出水花: https://images.unsplash.com/photo-1599277100479-3252d492a19a
+有人在院子裡推著獨輪車: https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96
+陽光照在一整片青苔上: https://images.unsplash.com/photo-1745387932185-c8aea68dedbc

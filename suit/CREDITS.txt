@@ -7,3 +7,10 @@
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+裁縫用剪刀剪開深色布料，旁邊壓著布尺: https://images.unsplash.com/photo-1718184021018-d2158af6b321
+藍色西裝的肩膀和胸前: https://images.unsplash.com/photo-1594938328870-9623159c8c99
+墨綠色西裝的領子近拍: https://images.unsplash.com/photo-1593032465175-481ac7f401a0
+深色西裝的袖口，有四顆扣子: https://images.unsplash.com/photo-1580684518721-3d7c2af77e5a
+兩隻手正在扣西裝的扣子: https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6

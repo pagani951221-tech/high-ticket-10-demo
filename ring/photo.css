@@ -1,0 +1,36 @@
+:root{--bg:#D3DAE1;--ink:#1B2230;--key:#6B1730;--chip:#D3DAE1;--b2:#D3DAE1;--gold:conic-gradient(from 40deg,#8D6426,#F1D28C 15%,#B58335 32%,#FBE6B0 48%,#9A6F2C 66%,#E9C477 84%,#8D6426);--sans:"Noto Sans TC",system-ui,sans-serif;--head:"Cactus Classical Serif","Noto Serif TC",serif;--hw:400;--r:2px;--g:clamp(20px,4.4vw,72px)}
+.brand{font:700 18px/46px var(--sans)}h2{font-size:clamp(36px,4vw,64px)}
+/* 照片：大字放在每張照片空的地方 */
+.ink{font:400 15cqw/1.08 var(--head)}
+.s0 img{left:auto;right:0;width:122%}.s0 .ink{left:var(--g);top:calc(92px + 3cqh);font-size:10.6cqw;color:var(--ink)}
+.s1{--w:#C79E88;--sh:radial-gradient(closest-side,#F3D2BAd0 30%,#F3D2BA00)}.s1 .ink::before{inset:-.45em -.35em}.s1 .ink{right:4cqw;bottom:calc(60px + 34cqh);color:var(--key)}
+.s2{--w:#5A5148;--sh:linear-gradient(#14100c00,#14100c78 34%)}.s2 .ink{left:var(--g);bottom:calc(60px + 5cqh)}
+.s3{--w:#2A2420;--sh:linear-gradient(#0a080678 52%,#0a080600)}.s3 .ink{left:var(--g);top:calc(96px + 4cqh)}
+.s4{--w:#4B4038}.s4 .ink{left:var(--g);bottom:calc(60px + 5cqh)}
+/* 換場的戒圈 */
+.rim{position:absolute;border-radius:50%;background:var(--gold);-webkit-mask:radial-gradient(farthest-side,#0000 87%,#000 88%);mask:radial-gradient(farthest-side,#0000 87%,#000 88%);will-change:transform}
+/* 右下的戒台：選到的那個字，外面套一只戒指 */
+.tray{position:absolute;right:0;bottom:0;width:470px;padding:24px 30px 18px;background:var(--bg);overflow:clip}
+.say{position:relative;height:112px}.say h2{font-size:30px;margin-bottom:4px}.say h2+p{margin:0}.say p{font-weight:500;line-height:1.7}
+.go2{justify-content:space-between;gap:0}.go2 button{position:relative;width:92px;height:92px;padding:0;font:400 25px/1 var(--head)}
+.go2 button::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);-webkit-mask:radial-gradient(farthest-side,#0000 88%,#000 90%);mask:radial-gradient(farthest-side,#0000 88%,#000 90%);opacity:0;transform:scale(1.5) rotate(-80deg);transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .25s}
+.go2 [aria-pressed=true]::before{opacity:1;transform:none}@media(hover:hover){.go2 [aria-pressed=false]:hover::before{opacity:.35;transform:none}}
+/* 一條金屬變成戒指：捲到哪裡就做到哪裡 */
+.make{height:460vh;background:var(--key);color:#F4E9E4}.make .pin{display:grid;grid-template-columns:36vw 1fr;align-items:center}
+.make svg{order:2;width:100%;height:86svh;overflow:visible}#wire,#off{fill:none;stroke:#D9DFE4;stroke-width:20;stroke-linejoin:round}#off{stroke:#A9B2BA}#shine{fill:none;stroke:#fff;stroke-width:4;opacity:.75}#dent{fill:none;stroke:#7F8A95;stroke-width:12;stroke-linecap:round;opacity:0}#tick path{stroke:#E3B9B0;stroke-width:2}#saw{stroke:#F1D28C;stroke-width:3;opacity:0}#glow{fill:url(#gl);opacity:0}#mm{fill:#F4E9E4;font:400 40px var(--head)}
+#cap{position:relative;align-self:stretch}#cap li{position:absolute;left:var(--g);right:0;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}#cap .on{opacity:1;visibility:visible;transition:opacity .35s .1s}
+#cap b{display:block;font:400 min(26vw,44vh)/1 var(--head);margin-left:-.05em}#cap p{margin-top:20px;max-width:17em;font-weight:500}
+/* 選樣子：工作圖 */
+.mk{display:grid;grid-template-columns:7fr 6fr;background:#EDF1F4}.view{position:sticky;top:0;height:100vh;height:100svh;background:var(--ink);display:grid;place-items:center}
+#dw{width:94%;height:auto;overflow:visible}#dw .ln{fill:none;stroke:#8FA1B8;stroke-width:1.6}#dw .da{stroke-dasharray:7 6}#dw text{fill:#DCE4EC;font:500 22px var(--sans)}#dw .en{font:400 34px var(--head);fill:#F6E3B4;letter-spacing:.08em}
+.mk form{padding:clamp(90px,8vw,130px) var(--g) clamp(60px,7vw,110px) clamp(20px,4vw,70px)}.mk h2{margin-bottom:26px}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}label{font-weight:700}.sz{font:400 clamp(26px,2.6vw,42px)/1.4 var(--head);margin:4px 0 22px}
+#tx{width:100%;min-height:54px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:var(--bg);padding:0 16px;margin:8px 0 26px;font-size:20px}#tx::placeholder{color:#4B5566}
+footer{background:var(--ink);color:#E3E8ED;padding:clamp(70px,9vw,140px) var(--g) 36px}
+/* 直的畫面 */
+@media(max-width:700px),(max-aspect-ratio:1/1){.show{--bh:232px}.ink{font-size:30cqw}
+.s0{--w:#DDE2E4}.s0 img{inset:auto 0 0;width:100%;height:calc(100% - 96px);-webkit-mask:linear-gradient(#0000,#000 38%);mask:linear-gradient(#0000,#000 38%)}.s0{--m:50% 30%}.s0 .ink{top:80px;font-size:19.6cqw;line-height:1.12}.s0 .ink span{display:block}.s1 .ink{right:0;left:0;text-align:center;bottom:29cqh;font-size:25cqw}.s2 .ink,.s4 .ink{bottom:calc(60px + 2cqh)}.s3 .ink{top:84px}
+.tray{width:100%;height:var(--bh);padding:16px var(--g) 0}.say{height:118px}.say h2{font-size:27px}.say p{font-size:17px;line-height:1.65}.go2 button{width:84px;height:84px;font-size:23px}
+.make .pin{display:flex;flex-direction:column}.make svg{order:0;height:auto;flex:1;min-height:0;padding:70px 0 0}#cap{flex:none;height:250px}#cap li{top:0;right:var(--g);transform:none;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}#cap b{font-size:38vw}#cap p{margin:0;font-size:17px}
+.mk{grid-template-columns:1fr}.view{height:46svh;z-index:3}.view{align-items:end;padding-bottom:10px}#dw{width:96%}#dw text{font-size:31px}#dw .en{font-size:40px}.mk form{padding-top:34px}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.ink{font-size:24cqw}.s0 .ink{font-size:19cqw}#cap b{font-size:26vw}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.tray{width:400px;padding:12px 20px 8px}.say{height:96px}.say h2{font-size:22px}.say p{font-size:16px;line-height:1.5}.go2 button{width:66px;height:66px;font-size:19px}.s0 .ink{top:66px;font-size:9cqw}.s3 .ink{top:66px}}

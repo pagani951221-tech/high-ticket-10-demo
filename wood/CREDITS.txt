@@ -7,3 +7,12 @@
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
 店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
+
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+白牆前面的木頭餐桌和四張椅子: https://images.unsplash.com/photo-1577140917170-285929fb55b7
+深色木桌上留下一圈水杯的印子: https://images.unsplash.com/photo-1626890757788-af964c61b239
+雕刻刀放在有刀痕的木板上: https://images.unsplash.com/photo-1497218770144-3fea6dbc33fe
+平底鍋直接放在木桌上: https://images.unsplash.com/photo-1624031000828-dba1b7a3e4ce
+陽光照進木工房，桌上擺著刨刀和木塊: https://images.unsplash.com/photo-1788296817269-8df0458ab799
+材質: https://images.unsplash.com/photo-1736506159893-22cca29b8018
+材質: https://images.unsplash.com/photo-1650831341595-5408b892c486

@@ -1,7 +1,7 @@
 :root{--bg:#E5E4E1;--ink:#171513;--key:#FF5A1F;--on:#171513;--chip:#F3F2F0;--b2:#F3F2F0;--sans:"Noto Sans TC",system-ui,sans-serif;--hw:900;--r:3px;--g:clamp(20px,4.4vw,72px)}
 h2{font-size:clamp(38px,6vw,96px)}
 /* 首屏：單體滿版，字在左邊的空白 */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:clip;background:#CFCDCA}.mv,.mv video{position:absolute;inset:0;width:100%;height:100%}.mv video{object-fit:cover;object-position:100% 60%}
+.hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:620px;overflow:clip;background:#CFCDCA}.mv,.mv video{position:absolute;inset:0;width:100%;height:100%}.mv video{object-fit:cover;object-position:100% 60%}
 h1{position:absolute;left:var(--g);top:clamp(96px,15vh,170px);font-size:clamp(60px,6.9vw,140px);line-height:1.06;pointer-events:none}
 .hero .b{position:absolute;left:var(--g);bottom:clamp(24px,6vh,64px);background:var(--bg);padding:20px 24px;width:max-content;max-width:min(23em,34vw)}.hero .b p{margin-top:14px;font-weight:500}.hero .btn{min-height:66px;padding:0 34px;font-size:20px}
 /* 拆開：畫面滿版，字在左下 */

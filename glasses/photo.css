@@ -1,0 +1,38 @@
+:root{--bg:#ECEFEE;--ink:#14191A;--key:#8F4413;--chip:#fff;--b2:#fff;--sans:"Noto Sans TC",system-ui,sans-serif;--hw:900;--r:99px;--g:clamp(20px,4.4vw,72px)}
+h2{font-size:clamp(38px,5.2vw,84px)}
+.show{--bh:148px}
+.ink{font:900 14cqw/1.05 var(--sans)}
+/* 眼鏡斜斜放著，字放在右上和左下空的地方 */
+.s0{--w:#EEF1F5}.s0 .ink{right:var(--g);top:calc(74px + 1cqh);font-size:min(14.6cqw,30cqh);color:var(--ink)}
+.s1{--w:#EFEDED}.s1 .ink{left:var(--g);top:calc(74px + 5cqh);font-size:min(13cqw,28cqh);color:var(--ink)}
+.s2{--w:#8E6A5C;--sh:linear-gradient(#1a0c0800,#1a0c0878 36%)}.s2 .ink{right:var(--g);bottom:calc(60px + 4cqh)}
+.s3{--w:#10161D;--sh:linear-gradient(#05080cb8 50%,#05080c00)}.s3 .ink{left:var(--g);top:calc(74px + 3cqh)}
+.s4{--w:#D6D9D8}.s4 .ink{right:var(--g);top:calc(74px + 5cqh);font-size:min(11.5cqw,25cqh);color:var(--ink)}
+/* 換場：先糊掉，戴上眼鏡，鏡片裡是清楚的，再整個靠近 */
+.gl{position:absolute;will-change:transform}.gl svg{width:100%;height:100%;max-width:none;overflow:visible}
+/* 視力表：越後面越小 */
+.base{display:grid;grid-template-columns:1fr auto;gap:4vw;align-items:center;padding:0 var(--g);background:#FDFDFB;color:var(--ink)}
+.say{position:relative;height:72px}.say>*{inset:0;display:grid;align-content:center}.say p{font-size:20px;font-weight:500;line-height:1.7}
+.chart{display:flex;align-items:stretch;gap:clamp(10px,2vw,34px)}.chart button{display:grid;grid-template-rows:74px auto;justify-items:center;align-items:end;gap:4px;min-width:94px;padding:8px 0 6px;border:0;background:none;font-size:18px;font-weight:700;cursor:pointer}
+.chart i{display:grid;place-items:center;width:1em;height:1em;font:900 72px/1 Arial,sans-serif;font-style:normal;transition:transform .5s cubic-bezier(.16,1,.3,1),color .3s;color:var(--ink)}.chart i{font-size:0}.chart i::before{content:"";width:var(--e);height:var(--e);background:linear-gradient(currentColor,currentColor) 0 0/20% 100%,linear-gradient(currentColor,currentColor) 0 0/100% 20%,linear-gradient(currentColor,currentColor) 0 50%/100% 20%,linear-gradient(currentColor,currentColor) 0 100%/100% 20%;background-repeat:no-repeat}
+.chart i{width:74px;height:74px;align-items:end}.chart :nth-child(1) i{--e:70px}.chart :nth-child(2) i{--e:54px;transform:rotate(90deg)}.chart :nth-child(3) i{--e:40px;transform:rotate(180deg)}.chart :nth-child(4) i{--e:28px;transform:rotate(270deg)}.chart i{place-items:center}
+.chart [aria-pressed=true]{color:var(--key)}.chart [aria-pressed=true] i{color:var(--key);transform:rotate(0)}.chart span{padding-bottom:3px;border-bottom:4px solid #0000;transition:border-color .3s}.chart [aria-pressed=true] span{border-color:var(--key)}
+@media(hover:hover){.chart button:hover{color:var(--key)}}
+/* 眼睛怎麼看 */
+.eyes{padding:clamp(80px,9vw,150px) var(--g);background:#14191A;color:#ECEFEE}.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}.eyes .btn{background:#ECEFEE;color:#14191A;min-width:160px}
+.eyes ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:clamp(34px,4.6vw,72px)}.eyes b{display:block;font-size:clamp(30px,2.7vw,42px);font-weight:900;line-height:1.3}.eyes li>p:last-child{margin-top:8px}.eyes li>p:last-child span{display:inline!important}
+.see{display:flex;gap:.18em;margin:0;font-size:clamp(84px,9.4vw,150px);font-weight:900;line-height:1.1}.see span{transition:filter .7s,opacity .7s}.see .bad{filter:blur(.085em);opacity:.72}.eyes.on .bad{filter:none;opacity:1}
+.eyes svg{width:100%;height:auto;margin:10px 0 18px}.eyes svg g{transition:opacity .6s}.eyes .w{opacity:0}.eyes.on .w{opacity:1}.eyes.on .o{opacity:0}
+/* 鏡框 */
+.fit{padding-top:clamp(80px,9vw,150px)}.fit h2{padding:0 var(--g)}.bench{display:grid;place-items:center;padding:clamp(20px,3vw,44px) var(--g)}#fr{width:min(100%,1080px,112svh);height:auto;overflow:visible}#fr text{font:700 5px var(--sans);fill:var(--ink);text-anchor:middle}#fr .n{font-weight:900;font-size:7px;fill:var(--key)}#fr .dm{fill:none;stroke:var(--key);stroke-width:.5}
+.fit form{padding:0 var(--g) clamp(70px,7vw,120px)}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.nums label{display:block;font-weight:700}.nums b{display:block;font-size:clamp(72px,9vw,150px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:clamp(36px,4vw,64px)}.slip{font-size:20px;line-height:1.8}
+footer{background:#14191A;color:#DDE2E1;padding:clamp(70px,8vw,120px) var(--g) 36px}
+@media(max-width:700px),(max-aspect-ratio:1/1){.show{--bh:222px}.base{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px}.say{height:84px}.say p{font-size:18px;line-height:1.65}.chart{justify-content:space-between;gap:0}.chart button{min-width:78px;font-size:17px;grid-template-rows:62px auto;padding:4px 0}.chart i{width:62px;height:62px}.chart :nth-child(1) i{--e:58px}.chart :nth-child(2) i{--e:46px}.chart :nth-child(3) i{--e:34px}.chart :nth-child(4) i{--e:24px}
+/* 直的畫面：桌面往上接，店名放在眼鏡上面 */
+.s0 img{inset:auto 0 0;height:72cqh;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.s0 .ink{left:0;right:0;top:calc(70px + 1cqh);text-align:center;font-size:30cqw}
+.s1 img{inset:auto 0 0;height:78cqh;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}.s1 .ink{left:var(--g);top:calc(74px + 1cqh);font-size:27cqw}
+.s2 .ink{left:var(--g);right:auto;font-size:21cqw;bottom:calc(60px + 2cqh)}.s3 .ink{font-size:27cqw;top:calc(74px + 1cqh)}.s4 .ink{left:var(--g);right:auto;font-size:20cqw;top:calc(74px + 3cqh)}
+.eyes ol{grid-template-columns:1fr;gap:48px}.see{font-size:112px}.nums{grid-template-columns:repeat(3,1fr);gap:14px}.nums b{font-size:19vw}.cols{grid-template-columns:1fr;gap:10px;margin-top:30px}.bench{padding:26px 10px}#fr text{font-size:7px}#fr .n{font-size:9px}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.s0 .ink{font-size:25cqw}.s1 .ink,.s3 .ink{font-size:20cqw}.s2 .ink,.s4 .ink{font-size:16cqw}.eyes ol{gap:56px}.eyes li{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;align-items:center}.eyes svg{grid-column:2;grid-row:1/4}#fr text{font-size:5px}#fr .n{font-size:7px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.show{--bh:92px}.say p{font-size:16px;line-height:1.6}.say{height:60px}.chart button{grid-template-rows:42px auto;min-width:76px;font-size:16px;padding:2px 0;gap:2px}.chart i{width:42px;height:42px}.chart :nth-child(1) i{--e:40px}.chart :nth-child(2) i{--e:32px}.chart :nth-child(3) i{--e:24px}.chart :nth-child(4) i{--e:18px}.chart span{border-width:2px;padding:0}}

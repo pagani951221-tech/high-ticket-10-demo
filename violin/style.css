@@ -1,7 +1,7 @@
 :root{--bg:#D3D7D5;--wall:#BFC2C0;--ink:#1E1512;--key:#8E2F12;--amber:#CB6B33;--chip:#ECEFED;--b2:#ECEFED;--sans:"Noto Sans TC",system-ui,sans-serif;--head:"Noto Serif TC",serif;--hw:900;--r:2px;--g:clamp(20px,4.4vw,72px)}
 h2{font-size:clamp(38px,6vw,96px)}
 /* 首屏：整張照片滿版，字放在左下空白的地方；拉弓的影片疊在弓經過的那一條 */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:clip;background:#BFC2C0}.box{position:absolute;inset:0;overflow:clip}
+.hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:600px;overflow:clip;background:#BFC2C0}.box{position:absolute;inset:0;overflow:clip}
 .fr{position:absolute;right:0;top:50%;width:max(100vw,160vh,960px);aspect-ratio:1.6;transform:translateY(-50%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.fr:active{cursor:grabbing}
 .fr img,.fr video{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;pointer-events:none}.fr .on{opacity:1}.fr video{left:55%;width:31%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .tx{position:absolute;left:var(--g);bottom:clamp(26px,6vh,60px);width:min(37vw,560px)}h1{font-size:clamp(46px,6.7vw,128px);line-height:1.15;white-space:nowrap}.tx p{margin-top:14px;max-width:21em;font-weight:500}
