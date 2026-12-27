@@ -20,7 +20,7 @@ const ui=i=>{show.dataset.i=i;SAY.forEach((e,k)=>e.classList.toggle('on',k==i));
 async function go(i){want=i;ui(i);if(busy)return;busy=true;
   while(cur!=want){const a=cur,b=want;await ready(SC[b]);cur=b;if(!RM)await swing(SC[Math.min(a,b)],SC[Math.max(a,b)],b<a);SC.forEach((s,k)=>s.classList.toggle('on',k==b))}
   busy=false}
-const span=()=>show.offsetHeight-innerHeight,at=()=>Math.round(clamp((scrollY-show.offsetTop)/span())*LAST);
+const span=()=>show.offsetHeight-innerHeight*2,at=()=>Math.round(clamp((scrollY-show.offsetTop)/span())*LAST);
 addEventListener('scroll',()=>{if(hold!=null){if(Math.abs(scrollY-hold)<3)hold=null;return}const i=at();if(i!=want)go(i)},{passive:true});
 ['wheel','touchstart'].forEach(e=>addEventListener(e,()=>{hold=null},{passive:true}));
 // 按按鈕：直接換到那一幕，捲動位置跟著對齊，中間的不用一張一張經過

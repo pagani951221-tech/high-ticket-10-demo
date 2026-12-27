@@ -1,0 +1,42 @@
+/* 三個效果都跟著捲動走，用瀏覽器內建的捲動動畫，不靠程式一格一格算，手機才順。
+   不支援的瀏覽器、開了「減少動態」：照片直接滿版、卡片一張一張疊，內容都在 */
+main>section{position:relative}
+/* 一、弧形蓋上來：第一段多停一個畫面不動，下一段鼓著弧形蓋過去 */
+.show{height:calc(200svh + var(--n)*62svh)!important}
+.gal{z-index:6;margin-top:-100svh;background:#E9E3DA;view-timeline:--g block}
+.tb,.how,.how~*{z-index:6}
+.arc{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:26svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:#E9E3DA;transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}
+.how{view-timeline:--h block}.how .arc{height:13svh;background:#24170F}.tb form{padding-bottom:calc(60px + 13svh)}
+/* 二、照片牆：越捲越靠近中間那張，最後變成滿版 */
+.gal .pin{position:sticky;top:0;height:100svh;overflow:clip}
+.gal .t{position:absolute;inset:0;display:none}.gal .t.c{display:block;z-index:1}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;z-index:2;inset:auto 0 0;padding:26svh var(--g) clamp(30px,7svh,70px);background:linear-gradient(#1a0d0500,#1a0d05d9 62%);color:#fff;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px}
+.cap h2{font-size:clamp(40px,6vw,96px);line-height:1.15}.cap h2 span{display:inline-block}
+/* 三、做桌子的四步：卡片一張一張疊上來 */
+.how{display:grid;grid-template-columns:42vw 1fr;gap:0}
+.how .pic{position:sticky;top:0;height:100svh}.how .pic img{height:100%;object-position:30% 50%}.how .pic::after{inset:55% 0 0}
+.how ol{display:block;padding:11svh var(--g) 11svh 3.4vw;view-timeline:--o block}
+.how li{position:sticky;top:calc(11svh + var(--i)*10px);height:calc(78svh - 30px)}.how li+li{margin-top:calc(22svh + 30px)}
+.card{position:relative;height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:var(--c);color:var(--k,#2A1C12);transform-origin:50% 0}
+.card img{flex:1;min-height:0;height:0;width:100%;object-fit:cover;object-position:var(--p,50% 50%)}
+.card div{display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:center;padding:22px 30px 26px}
+.card i{grid-row:1/3;font:400 clamp(64px,7vw,116px)/1 var(--head)}.how .card b{align-self:end;font-size:clamp(32px,2.8vw,46px)}.how .card p{margin:4px 0 0;align-self:start;line-height:1.65}
+.card::after{content:"";position:absolute;inset:0;background:#1a0d05;opacity:0;pointer-events:none}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+  .show{height:calc(200svh + var(--n)*70svh)!important}.arc{height:17svh}.how .arc{height:9svh}.tb form{padding-bottom:calc(40px + 9svh)}
+  .cap{display:block}.cap .btn{margin-top:20px}.cap h2{font-size:clamp(42px,12.4vw,88px)}
+  .how{display:block}.how .pic{position:relative;height:auto}.how .pic img{height:62vw}.how ol{padding:22px 14px 11svh}
+  .card div{gap:0 18px;padding:16px 20px 20px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.card{flex-direction:row}.card img{flex:0 0 46%;width:46%;height:100%}.card div{align-content:center;padding:10px 20px}.cap{padding-top:20svh}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .arc{animation:arc linear both;animation-timeline:--g;animation-range:entry 0% entry 100%}.how .arc{animation-timeline:--h}
+  .gal{--s:.38;height:320svh}.gal .t{display:block;--x:calc(var(--a)*(100% + 26px));--y:calc(var(--b)*(100% + 26px));animation:near linear both;animation-timeline:--g;animation-range:contain 0% contain 74%}
+  .cap{animation:cap linear both;animation-timeline:--g;animation-range:contain 70% contain 84%}
+  .card,.card::after{animation:back linear both;animation-timeline:--o;animation-range:contain calc(var(--i)*36% + 6%) contain calc(var(--i)*36% + 32%)}.card::after{animation-name:dim}li:last-child .card,li:last-child .card::after{animation:none}
+}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.gal{--s:.5;height:280svh}}}
+@keyframes arc{0%{transform:scaleY(0)}38%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes near{from{transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s))) scale(var(--s))}to{transform:translate(var(--x),var(--y)) scale(1)}}
+@keyframes cap{from{opacity:0;transform:translateY(34px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes back{to{transform:scale(.92)}}@keyframes dim{to{opacity:.34}}
