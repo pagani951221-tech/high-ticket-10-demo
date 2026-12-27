@@ -1,0 +1,50 @@
+/* 三個效果都跟著捲動走，用瀏覽器內建的捲動動畫，手機才順。
+   不支援的瀏覽器、開了「減少動態」：照片直接滿版、卡片一張一張疊，內容都在 */
+.gal,.flow{position:relative;z-index:6;background:var(--wall)}.flow{background:var(--fl)}
+/* 一、弧形蓋上來：第一段多停一個畫面不動，下一面牆鼓著弧形蓋過去 */
+.show{height:calc(200svh + var(--n)*62svh)}.gal{margin-top:-100svh;view-timeline:--g block}.flow{view-timeline:--f block}
+.arc{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:34svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--wall);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}.flow .arc{height:13svh;background:var(--fl)}
+/* 二、走進去：整面牆是一張圖，中間挖空；放大到洞比畫面大，後面的照片就滿版了。
+   多出來的 60px 藏在畫面下面，手機網址列收起來時才不會露出縫 */
+.gal .pin{position:sticky;top:0;height:calc(100svh + 60px);overflow:clip;--bw:max(100vw,177.78svh);--ar:.5625;--cx:.5;--cy:.5}
+.in{position:absolute;inset:-7%;transform-origin:calc(50% + (var(--ox) - var(--cx))*var(--bw)) calc(57svh + 4px + (var(--oy) - var(--cy))*var(--bw)*var(--ar))}.in img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--p,50% 50%)}
+.wal{display:none;position:absolute;left:calc(50% - var(--bw)*var(--cx));top:calc(50svh - var(--bw)*var(--ar)*var(--cy));width:var(--bw);height:calc(var(--bw)*var(--ar));transform-origin:calc(var(--ox)*100%) calc(var(--oy)*100%)}
+.wal svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}.wal img{position:absolute;max-width:none;object-fit:cover}.wal text{font-family:var(--head,var(--sans))}
+.gcap{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px 40px;padding:clamp(14px,3svh,28px) var(--g) calc(60px + clamp(14px,3svh,28px));background:var(--bg);color:var(--ink)}.gcap h2{font-size:clamp(32px,4.4vw,70px)}
+/* 三、步驟卡片一張一張疊上來 */
+.flow{--t:max(76px,9svh);padding-top:clamp(36px,6vw,90px);color:var(--ink)}.flow h2{padding:0 var(--g)}
+.flow ol{padding:var(--t) var(--g) 40px;view-timeline:--o block}
+.flow li{position:sticky;top:calc(var(--t) + var(--i)*10px);height:calc(100svh - var(--t) - 70px)}.flow li+li{margin-top:28px}
+.card{position:relative;height:100%;display:grid;grid-template:minmax(0,1fr)/5fr 7fr;overflow:hidden;border-radius:var(--cr,var(--r));background:var(--c);color:var(--w,var(--ink));transform-origin:50% 0}
+.card img{width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%)}.card div{position:relative;display:flex;flex-direction:column;padding:clamp(18px,3vw,48px)}
+.card{--fs:clamp(46px,7.6vw,124px)}.card i{font:var(--hw,700) var(--fs)/1 var(--head,var(--sans));color:var(--m,var(--key))}.card i svg{height:1em;width:auto}.card b{margin-top:auto;font:var(--hw,700) var(--fs)/1.12 var(--head,var(--sans))}.card p{margin-top:14px;font-size:clamp(17px,1.5vw,22px);font-weight:500;line-height:1.7;max-width:20em;text-wrap:balance}
+.card::after{content:"";position:absolute;inset:0;background:#101412;opacity:0;pointer-events:none}
+@media(max-aspect-ratio:1/1){
+  .show{height:calc(200svh + var(--n)*70svh)}.arc{height:22svh}.flow .arc{height:9svh}
+  .gal .pin{--bw:max(100vw,58.74svh);--ar:1.70257}
+  .gcap{display:block}.gcap .btn{margin-top:12px}.gcap h2{font-size:clamp(32px,9.4vw,64px)}
+  .flow ol{padding-inline:14px}.card{display:flex;flex-direction:column-reverse}.card img{flex:1;min-height:0;height:0}
+  .card div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 14px;padding:14px 20px 20px}.card{--fs:clamp(40px,11.4vw,80px)}.card p{grid-column:1/3;margin-top:6px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.card{--fs:46px}.card div{display:grid;grid-template-columns:auto 1fr;align-content:end;align-items:baseline;gap:0 14px}.card p{grid-column:1/3;font-size:16px;line-height:1.55;margin-top:6px}.gcap h2{font-size:30px}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .arc{animation:arc linear both;animation-timeline:--g;animation-range:entry 0% entry 100%}.flow .arc{animation-timeline:--f}
+  .gal{--a:0%;--b:74%;--c1:68%;--c2:86%;height:250svh}.L{display:block}
+  .wal{animation:walk cubic-bezier(.5,.06,.85,.62) both,gone linear both;animation-timeline:--g;animation-range:contain var(--a) contain var(--b)}
+  .in{animation:room var(--re,cubic-bezier(.4,.1,.8,.8)) both;animation-timeline:--g;animation-range:contain var(--a) contain var(--b)}
+  .gcap{animation:cap linear both;animation-timeline:--g;animation-range:contain var(--c1) contain var(--c2)}
+  .card,.card::after{animation:back linear both;animation-timeline:--o;animation-range:contain calc(var(--i)*33.3% + 4%) contain calc(var(--i)*33.3% + 33%)}.card::after{animation-name:dim}li:last-child>.card,li:last-child>.card::after{animation:none}
+}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.gal{height:230svh}.L{display:none}.P{display:block}}}
+@keyframes arc{0%{transform:scaleY(0)}38%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes walk{to{transform:scale(var(--k))}}@keyframes room{from{transform:scale(var(--rs,.88))}}@keyframes gone{to{visibility:hidden}}
+@keyframes cap{from{transform:translateY(101%);visibility:hidden}to{transform:none;visibility:visible}}
+@keyframes back{to{transform:scale(.94)}}@keyframes dim{to{opacity:.3}}
+/* 這一家 */
+.gal{--ox:0.5180;--oy:0.5280;--k:9}@media(max-aspect-ratio:1/1){.gal{--ox:0.5180;--oy:0.5280;--k:9}}
+.gal{--wall:#4A2111}.flow{--fl:#E2C3A2}.card{--c:#F6F1EA;--m:#CB6B33;--fs:clamp(42px,6.6vw,108px)}.flow li:last-child .card{--c:#8E2F12;--w:#fff;--m:#F0B98E}
+.gal .pin{--bw:100vw;--ar:1.5;--cy:.528}.pin::after{content:"";position:absolute;inset:0 0 auto;height:34svh;background:linear-gradient(#4A2111,#4A211100);display:none}
+@media(max-aspect-ratio:1/1){.gal .pin{--bw:max(100vw,92svh);--ar:1.5}.card{--fs:clamp(38px,10.6vw,76px)}}
+/* 音孔很細，只靠放大會糊，後半段讓琴面淡掉 */
+@keyframes fo{to{opacity:0}}@media(min-aspect-ratio:1/1){.card{grid-template-columns:7fr 5fr}.card img{order:-1}}
+@keyframes walk{55%{transform:scale(4.2);opacity:1}to{transform:scale(var(--k));opacity:0}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pin::after{display:block;animation:fo linear both;animation-timeline:--g;animation-range:contain 0% contain 12%}}}

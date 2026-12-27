@@ -13,12 +13,6 @@ SWAP.d=1350;
 const HL=[[-8,-8],[8,-8],[8,8],[-8,8]],BTN=`<svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="30" fill="#4A3223"/><circle r="30" fill="none" stroke="#7E5B42" stroke-width="2"/><circle r="22" fill="#5F4330"/><path d="M-18-11A21 21 0 0 1 11-18" fill="none" stroke="#A98264" stroke-width="2.4" stroke-linecap="round"/>${HL.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#1A110B"/>`).join('')}<path class="th" pathLength="1" d="M-8-8L8 8"/><path class="th" pathLength="1" d="M8-8L-8 8"/></svg>`;
 $$('.bts button').forEach(b=>b.insertAdjacentHTML('afterbegin',BTN));
 
-// 粉筆畫的四步
-const k=d=>`<path class="k" pathLength="1" d="${d}"/>`,dd=d=>`<path class="d" d="${d}"/>`;
-$('#sew').innerHTML=[['量身','胸圍、肩寬、袖長、背長都要量，也要看平常怎麼站。',k('M126 26C128 46 122 54 104 60L62 74C46 80 40 96 44 118L56 190')+k('M174 26C172 46 178 54 196 60L238 74C254 80 260 96 256 118L244 190')+k('M84 104C92 136 90 164 84 196C79 226 78 252 78 280M216 104C208 136 210 164 216 196C221 226 222 252 222 280')+dd('M88 124C120 138 180 138 212 124M87 188C120 202 180 202 213 188M60 62C108 40 192 40 240 62')],
- ['身片','先用白線假縫起來，套上去看哪裡要改。',k('M92 44L150 26C156 70 176 98 214 106C206 160 214 210 222 262C178 278 128 278 92 270V168L72 122Z')+k('M160 132C156 164 158 200 160 236')+dd('M104 56L142 44C150 84 172 108 200 118C194 164 200 208 208 252C172 264 136 264 104 258V166L86 122Z')],
- ['領子、袖子','袖子要順著手臂自然垂下的角度接，每個人不一樣。',k('M40 122C60 40 128 34 156 112C166 168 158 226 148 280H74C58 226 42 172 40 122Z')+k('M178 74C210 50 252 52 276 74L262 116C240 98 214 96 192 112Z')+dd('M98 62V268')],
- ['扣上','改好以後拆掉白線，正式縫起來，再釘扣子。',k('M212 146A62 62 0 1 1 88 146A62 62 0 1 1 212 146')+k('M132 128L168 164M168 128L132 164')+dd('M196 146A46 46 0 1 1 104 146A46 46 0 1 1 196 146')+k('M70 254H230M86 244V264M110 244V264M134 244V264M158 244V264M182 244V264M206 244V264')]].map(([a,b,s])=>`<li><svg viewBox="30 10 250 280" aria-hidden="true">${s}</svg><b>${a}</b><p>${b}</p></li>`).join('');
 
 // 布：底色加上一小塊重複的花樣；領子和袖子的布紋會跟著斜，和真的西裝一樣
 const PT=[(i,r)=>`<pattern id="${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(${r})"><rect width="6" height="6" fill="#22304F"/><path d="M-1 7L7-1M-1 1L1-1M5 7L7 5" stroke="#31436B" stroke-width="1.5"/></pattern>`,

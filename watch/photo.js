@@ -23,3 +23,6 @@ tick();setInterval(tick,250);
 $('#c1').innerHTML=chips('k',['機械錶','石英錶','掛鐘、座鐘','不確定']);$('#c2').innerHTML=chips('c',['停了不走','走走停停','鏡面起霧','龍頭鬆了','錶帶壞了','想保養'],'checkbox');
 const fm=v=>{v=Math.abs(v);return v<60?v+' 秒':Math.floor(v/60)+' 分'+(v%60?' '+v%60+' 秒':'')};let write;const upd=()=>{const v=off=+V.s.value;$('#sec').textContent=Math.abs(v);$('#fs').textContent=v?(v<0?'每天慢':'每天快'):'很準';$('#wk').textContent=fm(v*7);$('#mo').textContent=fm(v*30);tick();write?.()};upd();
 write=slip(()=>{const v=+V.s.value,c=picked('c');return`您好，想問修錶。\n種類：${picked('k')[0]}\n快慢：${v?`每天大概${v<0?'慢':'快'} ${Math.abs(v)} 秒`:'時間準'}${c.length?`\n狀況：${c.join('、')}`:''}\n請問可以帶過去看嗎？大概要放幾天？`});$('#f').addEventListener('input',upd);
+
+// 牆上那些鐘也走現在的時間
+const WG=$('.gal'),wt=()=>{const d=new Date(),m=d.getMinutes();WG.style.setProperty('--hr',d.getHours()%12*30+m/2+'deg');WG.style.setProperty('--mn',m*6+'deg');$$('.hd').forEach(e=>e.style.setProperty('--sc',d.getSeconds()*6+'deg'))};wt();setInterval(wt,1000);
