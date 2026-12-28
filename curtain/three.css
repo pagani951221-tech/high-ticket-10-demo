@@ -1,6 +1,7 @@
 /* 三個效果都跟著捲動走，用瀏覽器內建的捲動動畫，手機才順。
    不支援的瀏覽器、開了「減少動態」：照片直接滿版、卡片一張一張疊，內容都在 */
-.gal,.flow{position:relative;z-index:6;background:var(--wall)}.flow{background:var(--fl)}
+/* 弧形比畫面寬：在自己這一段裁掉，不然手機整頁會變寬、左右晃 */
+.gal,.flow{position:relative;z-index:6;overflow-x:clip;background:var(--wall)}.flow{background:var(--fl)}
 /* 一、弧形蓋上來：第一段多停一個畫面不動，下一面牆鼓著弧形蓋過去 */
 .show{height:calc(200svh + var(--n)*62svh)}.gal{margin-top:-100svh;view-timeline:--g block}.flow{view-timeline:--f block}
 .arc{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:34svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--wall);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}.flow .arc{height:13svh;background:var(--fl)}

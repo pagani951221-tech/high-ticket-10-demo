@@ -5,6 +5,8 @@ main>section{position:relative}
 .show{height:calc(200svh + var(--n)*62svh)!important}
 .gal{z-index:6;margin-top:-100svh;background:#E9E3DA;view-timeline:--g block}
 .tb,.how,.how~*{z-index:6}
+/* 弧形比畫面寬：在自己這一段裁掉，不然手機整頁會變寬、左右晃 */
+.gal,.how{overflow-x:clip}
 .arc{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:26svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:#E9E3DA;transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}
 .how{view-timeline:--h block}.how .arc{height:13svh;background:#24170F}.tb form{padding-bottom:calc(60px + 13svh)}
 /* 二、照片牆：越捲越靠近中間那張，最後變成滿版 */
