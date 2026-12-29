@@ -21,3 +21,9 @@ footer{background:var(--ink);color:#E4E7EC;padding:clamp(70px,9vw,140px) var(--g
 li,dd,figcaption{text-wrap-style:pretty}
 
 @media(min-width:901px){.sew .pin{background:linear-gradient(#BABBBE,#B9BABD 25%,#B0B1B4 50%,#A9AAAD 75%,#ABACAF)}}
+
+/* 深色裁縫間：影片變暗，壓在上面的字改淺色 */
+.hero,.sew{background:#14110F;color:#F4EFE8}#cap p{background:none}
+@media(max-width:900px){.hero{background:#14110F;color:#F4EFE8}}
+@media(min-width:901px){.mv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,13,10,.78),rgba(18,13,10,.5) 28%,transparent 52%)}}
+@media(min-width:901px){.sew .pin{background:#14110F}}
