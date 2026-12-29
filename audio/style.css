@@ -24,3 +24,8 @@ footer{background:var(--ink);color:#F3F2F0;padding:clamp(70px,9vw,140px) var(--g
 .c{display:inline-block}
 
 li,dd,figcaption{text-wrap-style:pretty}
+
+/* 深色聽音室：影片變暗，壓在上面的字改淺色 */
+.hero,.cut,.air{background:#15110E;color:#F3F2F0}.hero .b,#parts li,#cap li{color:var(--ink)}
+@media(max-width:900px){.hero .b{background:none;color:#F3F2F0}#parts li{color:#F3F2F0}.mv::before{content:"";position:absolute;inset:0 0 auto;height:14%;z-index:3;pointer-events:none;background:linear-gradient(#15110E,#15110E00)}.mv::after,.shot::after{content:"";position:absolute;inset:auto 0 0;height:20%;z-index:3;pointer-events:none;background:linear-gradient(#15110E00,#15110E)}}
+@media(min-width:901px){.mv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,13,10,.78),rgba(18,13,10,.5) 28%,transparent 52%)}}
