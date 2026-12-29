@@ -6,10 +6,10 @@
     const shade=(b,dx,dy,a)=>{x.shadowColor=`rgba(35,37,58,${a})`;x.shadowBlur=b*k*dpr;x.shadowOffsetX=dx*k*dpr;x.shadowOffsetY=dy*k*dpr},no=()=>{x.shadowColor='transparent'};
     const tile=(i,u,v,a,b,al=1,oy=0)=>{if(b<=0||a<=0)return;const m=I[i],s=SZ[i[0]];x.save();x.globalAlpha*=al;x.beginPath();x.rect(u,v,a,b);x.clip();x.translate(u,v+oy*k);x.scale(s[0]*k/m.width,s[1]*k/m.height);x.fillStyle=m.pat??=x.createPattern(m,'repeat');x.fillRect(-m.width,-m.height*2,a/(s[0]*k/m.width)+m.width*2,b/(s[1]*k/m.height)+m.height*4);x.restore()};
     // 牆：窗戶旁邊比較亮
-    x.fillStyle='#DDE0E9';x.fillRect(0,0,w,h);let g=x.createRadialGradient(X,Y(y0+H*.5),0,X,Y(y0+H*.5),Math.max(W,H)*k*1.1);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);g=x.createLinearGradient(0,0,0,h*.4);g.addColorStop(0,'rgba(120,126,150,.20)');g.addColorStop(1,'rgba(120,126,150,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.fillStyle='#D5CEC3';x.fillRect(0,0,w,h);let g=x.createRadialGradient(X,Y(y0+H*.5),0,X,Y(y0+H*.5),Math.max(W,H)*k*1.1);g.addColorStop(0,'rgba(255,246,230,.70)');g.addColorStop(1,'rgba(255,246,230,0)');x.fillStyle=g;x.fillRect(0,0,w,h);g=x.createLinearGradient(0,0,0,h*.4);g.addColorStop(0,'rgba(96,82,66,.24)');g.addColorStop(1,'rgba(96,82,66,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
     // 地板和踢腳板
     x.save();x.beginPath();x.rect(0,F,w,h-F);x.clip();const fl=I.floor,fs=170*k/fl.width;x.translate(X,F);x.scale(fs,fs*.34);x.fillStyle=fl.pat??=x.createPattern(fl,'repeat');x.fillRect(-w/fs,0,2*w/fs,h/fs*3);x.restore();g=x.createLinearGradient(0,F,0,h);g.addColorStop(0,'rgba(60,40,28,.32)');g.addColorStop(.35,'rgba(60,40,28,.05)');g.addColorStop(1,'rgba(60,40,28,0)');x.fillStyle=g;x.fillRect(0,F,w,h-F);
-    x.fillStyle='#F6F7FA';x.fillRect(0,Y(8),w,8*k);x.fillStyle='rgba(35,37,58,.16)';x.fillRect(0,Y(8)-1,w,1.2);
+    x.fillStyle='#E9E3DA';x.fillRect(0,Y(8),w,8*k);x.fillStyle='rgba(35,37,58,.16)';x.fillRect(0,Y(8)-1,w,1.2);
     // 窗外
     const o=I.out,s=Math.max(W*k/o.width,H*k/o.height)*1.15;x.save();x.beginPath();x.rect(x0,yt,W*k,H*k);x.clip();x.drawImage(o,X-o.width*s/2,(yt+yb)/2-o.height*s*.52,o.width*s,o.height*s);
     // 窗框：外框 5 公分，每一扇再 4 公分
