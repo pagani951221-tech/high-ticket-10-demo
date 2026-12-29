@@ -61,10 +61,10 @@ function pond(){const cv=q('#water'),sec=q('.hero'),R=gl(cv,{antialias:false,alp
        f.o.position.set(f.x,f.y+sin(t*.5+f.k)*.12,f.z);f.o.rotation.set(f.da*-.12,f.a,sin(t*.4+f.k)*.05);f.m.u.w.value=f.w;f.m.u.am.value=.05+min(.05,f.v/f.size*.03);f.m.u.tn.value=lerp(f.m.u.tn.value,cl(-f.da*.22,-.3,.3),1-exp(-dt*5))}
      return!RM}});
   S.onsize=(w,h,d)=>{asp=w/h;const k=min(d,LITE?1.5:1.75);RT.setSize(w*k,h*k);const sh=LITE?150:220;for(const t of[A,B])t.setSize(Math.round(sh*asp),sh);sim.uniforms.px.value.set(1/Math.round(sh*asp),1/sh);sim.uniforms.asp.value=asp;view.value.set(VH*asp,VH);
-    const x=tc.getContext('2d'),q2=min(2048,w*1.4);if(tc.width!=q2|0){tc.width=q2;tc.height=q2/asp}x.fillStyle='#fff';x.fillRect(0,0,tc.width,tc.height);x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';const f=min(tc.width*.305,tc.height*.74);x.font=`700 ${f}px "Fish Round","Noto Sans TC",sans-serif`;x.fillText('那隻魚',tc.width/2,tc.height*(asp<.95?.45:.53));tx.dispose();tx.needsUpdate=true};
+    const x=tc.getContext('2d'),q2=min(2048,w*1.4);if(tc.width!=q2|0){tc.width=q2;tc.height=q2/asp}x.fillStyle='#fff';x.fillRect(0,0,tc.width,tc.height);x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';const f=min(tc.width*.305,tc.height*.74);x.font=`700 ${f}px "Fish Round","Noto Sans TC",sans-serif`;x.fillText('水族店',tc.width/2,tc.height*(asp<.95?.45:.53));tx.dispose();tx.needsUpdate=true};
   const pl=new T.Plane(new T.Vector3(0,1,0),-1.4),pt=e=>{const p=pick(S,cv,e,pl);if(!p)return;m={x:p.x,z:p.z};mt=performance.now()/1e3;const r=cv.getBoundingClientRect();if(mt-lastD>.05){drops.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,e.type=='pointerdown'?.05:.026,e.type=='pointerdown'?.34:.09]);if(drops.length>3)drops.shift();lastD=mt}S.kick()};
   sec.addEventListener('pointermove',pt);sec.addEventListener('pointerdown',pt);
-  document.fonts.load('700 80px "Fish Round"','那隻魚').finally(()=>S.start())}
+  document.fonts.load('700 80px "Fish Round"','水族店').finally(()=>S.start())}
 
 // ── 一缸水草：公分為單位，60×36×32
 const FL={value:0},W=60,H=36,D=32,wl={value:-5},grow={value:0};
