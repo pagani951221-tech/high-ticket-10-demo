@@ -2,7 +2,8 @@
 h2{font-size:clamp(40px,6vw,96px)}.slip,.seg label:has(:focus-visible){outline-color:var(--ink)}:focus-visible{outline-color:var(--ink)}
 /* 首屏：布拉開，標題跟著露出來（--l --r 是兩片布的邊） */
 .hero{position:relative;height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:600px;overflow:clip;background:#4A5166}.mv,.mv video{position:absolute;inset:0;width:100%;height:100%}.mv{touch-action:pan-y;cursor:ew-resize}.mv video{object-fit:cover}
-h1{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(56px,9vw,170px);line-height:1.12;padding-top:21svh;pointer-events:none;clip-path:inset(0 var(--r,50%) 0 var(--l,50%));color:#fff;background:linear-gradient(transparent 38%,rgba(14,26,10,.5) 56%,rgba(14,26,10,.5) 70%,transparent 90%);text-shadow:0 2px 30px rgba(14,26,10,.55),0 0 4px rgba(14,26,10,.25)}
+.tl{z-index:2;pointer-events:none;transform:translateX(var(--l,50%))}.tl>div{transform:translateX(calc(-1*var(--l,50%) - var(--r,50%)))}.tl,.tl>div{position:absolute;inset:0;overflow:hidden;will-change:transform}.mv .d{visibility:hidden}.mv .d.on{visibility:visible}
+h1{position:absolute;inset:0;transform:translateX(var(--r,50%));will-change:transform;display:grid;place-content:center;text-align:center;font-size:clamp(56px,9vw,170px);line-height:1.12;padding-top:21svh;color:#fff;background:linear-gradient(transparent 38%,rgba(14,26,10,.5) 56%,rgba(14,26,10,.5) 70%,transparent 90%);text-shadow:0 2px 30px rgba(14,26,10,.55),0 0 4px rgba(14,26,10,.25)}
 .hero .b{position:absolute;z-index:3;left:var(--g);bottom:clamp(24px,5vh,56px);background:var(--bg);padding:20px 24px;max-width:18em}.hero .b p{font-weight:500;margin-bottom:12px}
 /* 同一個房間：畫面滿版，說明像一張貼在牆上的紙 */
 .lit{height:560vh;background:#7F766B}.lit .shot{position:absolute;inset:0;cursor:pointer}.lit video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 34%;opacity:0;transition:opacity .4s}.lit video.on{opacity:1}

@@ -32,6 +32,6 @@
     foot(x0-63*k,34,.5);put(-222,-148,x0-100*k);foot(x1+150*k,150,.5);put(32,290,x1+16*k);
     // 尺寸
     const f=w<700?17:21,tag=(s,u,v,r)=>{x.save();x.translate(u,v);r&&x.rotate(r);x.font=`400 ${f+3}px "Chocolate Classical Sans","Noto Sans TC",sans-serif`;x.textAlign='center';x.textBaseline='middle';const a=x.measureText(s).width/2+11;x.fillStyle='#FFC933';x.fillRect(-a,-f*.92,a*2,f*1.84);x.fillStyle=ink;x.fillText(s,0,1);x.restore()},ya=Math.max(f*1.2+58,yt-31*k),L=(a,b,p,z)=>{x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(a,b);x.lineTo(p,z);x.stroke()};
-    L(x0,ya,x1,ya);L(x0,ya-7,x0,ya+7);L(x1,ya-7,x1,ya+7);tag(Math.round(W)+' 公分',X,ya);const xa=Math.max(f*1.2,x0-(kind<2?36:22)*k);L(xa,yt,xa,yb);L(xa-7,yt,xa+7,yt);L(xa-7,yb,xa+7,yb);tag(Math.round(H)+' 公分',xa,(yt+yb)/2,-Math.PI/2)};
+    L(x0,ya,x1,ya);L(x0,ya-7,x0,ya+7);L(x1,ya-7,x1,ya+7);tag(Math.round(W)+' 公分',X,ya);const xa=Math.max(f*1.2,x0-(kind<2?36:22)*k);L(xa,yt,xa,yb);L(xa-7,yt,xa+7,yt);L(xa-7,yb,xa+7,yb);tag(Math.round(H)+' 公分',xa,(yt+yb)/2,-Math.PI/2);return mix==1&&Math.abs(T[0]-W)<.05&&Math.abs(T[1]-H)<.05&&Math.abs(T[2]-O)<.0005};
   const S=stage(c,{draw,max:2});$('#f').addEventListener('input',()=>S.redraw());
   near(c,()=>Promise.all(NM.map(n=>{const i=I[n]=new Image();i.src=`m/w/${n}.webp`;return i.decode()})).then(()=>{ok=1;c.classList.add('ready');S.redraw()}))}

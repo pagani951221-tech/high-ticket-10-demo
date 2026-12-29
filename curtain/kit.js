@@ -4,13 +4,14 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a=0,b=1
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 // 畫布：看得到才跑，捲出畫面就停；開了「減少動態」只在操作時重畫
 function stage(c,{draw,size,max=1.75}){
-  const x=c.getContext('2d');let w=0,h=0,raf=0,on=false,last=0;
+  const x=c.getContext('2d');let w=0,h=0,raf=0,on=false,last=0,mv=false;
   const paint=dt=>w&&draw(x,w,h,last/1000,dt);
-  const fit=()=>{const d=Math.min(devicePixelRatio||1,max);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);size?.(w,h);paint(0)};
-  const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;paint(dt);raf=on?requestAnimationFrame(tick):0};
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,mv?1.25:max);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);size?.(w,h);paint(0)};
+  const run=()=>{last=performance.now();if(devicePixelRatio>1.25){mv=true;fit()}raf=requestAnimationFrame(tick)}, // 手機：動的時候畫粗一點，停下來再畫清楚
+    tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;raf=paint(dt)!==true&&on?requestAnimationFrame(tick):0;if(!raf&&mv){mv=false;fit()}}; // draw 回傳 true＝沒有東西在動，先停
   new ResizeObserver(fit).observe(c);
-  if(!RM)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}}).observe(c);
-  return{redraw:()=>{if(!raf)paint(0)}}}
+  if(!RM)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)run()}).observe(c);
+  return{redraw:()=>{if(!raf)on?run():paint(0)}}}
 // 詢問內容：選項一改就重寫，按一下複製
 function slip(make){let t='';const go=()=>{t=make();$('#slip').textContent=t};go();
   $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);$('#ok').textContent='已複製，貼到訊息裡就可以傳。'}catch{getSelection().selectAllChildren($('#slip'));$('#ok').textContent='請按住選取的文字複製。'}});return go}
