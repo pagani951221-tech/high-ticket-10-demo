@@ -20,3 +20,8 @@ footer{background:var(--ink);color:#DDF3EF;padding:clamp(70px,9vw,140px) var(--g
 .c{display:inline-block}
 
 li,dd,figcaption{text-wrap-style:pretty}
+
+/* 水草缸搬到晚上的房間：影片變暗，步驟的字改淺色 */
+.build{background:#18211C;color:#EDF6F0}#steps h2{color:#C4EBD6}
+@media(min-width:901px){.build .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,20,16,.72),rgba(12,20,16,.45) 26%,transparent 46%)}}
+@media(max-width:900px){.build{background:#18211C}}
