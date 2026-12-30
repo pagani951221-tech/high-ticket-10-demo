@@ -9,9 +9,11 @@ write=slip(()=>{const v=+$('#s').value,c=picked('c');return`您好，想問修�
 
 steps($('#train'),$('#line'),$$('#cap li'),i=>'m/'+(i+1),{loop:[0,0,1,1]});
 // 首屏：a＝前 2 秒拆開、後 2 秒裝回去；r＝裝好以後一直走
-{const box=$('#mv'),A=clip('m/a'),R=clip('m/r',{loop:true}),btn=$('#take');A.poster=R.poster='';box.append(R,A);load(A);load(R);let open=true,on=true,raf=0;const M=2;
+{const box=$('#mv'),A=clip('m/a'),R=clip('m/r',{loop:true}),btn=$('#take');A.poster=R.poster='';box.append(R,A);load(A);let open=true,on=true,raf=0;const M=2;
   const label=()=>{btn.textContent=open?'裝回去':'拆開看';btn.setAttribute('aria-pressed',open)},top=v=>{for(const o of[A,R])o.classList.toggle('on',o==v)};
-  const run=()=>{top(R);if(!RM&&on)play(R);A.pause()};
+  // r 等 a 下載完才載，不搶頻寬；還沒載好就停在 a 的最後一格，和 r 的第一格是同一個畫面
+  A.addEventListener('progress',()=>{const b=A.buffered;if(b.length&&b.end(b.length-1)>A.duration-.1)load(R)});
+  const run=()=>{load(R);A.pause();const go=()=>{if(open)return;top(R);if(!RM&&on)play(R)};R.readyState>1?go():R.addEventListener('loadeddata',go,{once:true})};
   // 拆到最開就停在那裡
   const hold=()=>{raf=0;if(open&&A.currentTime>=M-.02){A.pause();return}if(!A.paused)raf=requestAnimationFrame(hold)};
   const close=()=>{open=false;label();if(RM){run();return}const go=()=>{A.currentTime=M;top(A);R.pause();play(A)};A.readyState>1?go():A.addEventListener('loadeddata',go,{once:true})};
