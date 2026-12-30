@@ -16,7 +16,7 @@ function steps(sec,box,L,src,{loop=[],on}={}){
     const ok=()=>{if(k!=i)return;v.classList.add('on');setTimeout(()=>{if(k==i)V.forEach(o=>{if(o!=v){o.classList.remove('on');o.pause()}})},420)};
     if(RM){const end=()=>{v.currentTime=1e3};v.readyState?end():v.addEventListener('loadedmetadata',end,{once:true});ok();return}
     v.currentTime=0;v.play().then(ok,ok)};
-  const at=()=>{const r=sec.getBoundingClientRect();if(!nr&&r.top<innerHeight*2){nr=true;load(V[0]);load(V[1]);V[0].classList.add('on')} // 還沒捲到就先擺好第一格，不會一塊空白
+  const at=()=>{const r=sec.getBoundingClientRect();if(!nr&&r.top<innerHeight*2){if(k<0)V[0].classList.add('on');if(scrollY>9){nr=true;load(V[0]);load(V[1])}} // 還沒捲到就先擺好第一格，不會一塊空白；影片等開始捲才載，頻寬先留給首屏
     if(r.top<innerHeight*.55&&r.bottom>0)show(Math.min(n-1,Math.floor(prog(sec)*n)));else if(k>=0&&(r.top>innerHeight||r.bottom<0)){V[k].pause();k=-1}};
   addEventListener('scroll',at,{passive:true});addEventListener('resize',at);at();
   L.forEach((e,i)=>$('button',e)?.addEventListener('click',()=>{const y=sec.offsetTop+(sec.offsetHeight-innerHeight)*(i+.35)/n;window.lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})}));
