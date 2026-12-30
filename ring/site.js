@@ -1,11 +1,10 @@
 // 戒指畫面是 Blender 先算好的，這裡只負責播放、拖動和換圖
 const MK=[['量','拿細紙條繞手指一圈，畫線做記號，攤平量長度。'],['鋸','照長度鋸下一段，兩頭銼平。沒有銼平，焊起來會有縫。'],['彎','放在戒指棒上，用木槌慢慢敲成一圈。'],['焊','放在木炭上加熱，焊藥化開，兩頭就接起來了。'],['敲','套回戒指棒，用鐵鎚一下一下敲出紋路，最後拋光。']];
 // ── 首屏：影片是戒指轉一整圈，頭尾接得起來；拖動時直接跳到那個角度，往哪邊拖都可以一直轉
-{const v=$('#hv'),box=v.parentElement,T=10;let d=null,want=null,busy=0;v.src=`m/hero${SM}.mp4`;v.preload='auto';if(!RM)play(v);
-  const seek=()=>{if(want==null||busy)return;busy=1;v.currentTime=want;want=null};v.addEventListener('seeked',()=>{busy=0;seek()});
-  box.addEventListener('pointerdown',e=>{d=[e.clientX,v.currentTime];box.setPointerCapture(e.pointerId);v.pause()});
-  box.addEventListener('pointermove',e=>{if(!d)return;const t=d[1]+(e.clientX-d[0])/Math.max(560,box.clientWidth*.75)*T;want=Math.min((t%T+T)%T,T-.02);seek()});
-  const up=()=>{if(!d)return;d=null;if(!RM)setTimeout(()=>d||play(v),500)};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+{const v=$('#hv'),box=v.parentElement,T=10,S=scrub(v,'m/hero-d');let d=null;v.src=`m/hero${SM}.mp4`;v.preload='auto';if(!RM)play(v);
+  box.addEventListener('pointerdown',e=>{d=[e.clientX,S.t];box.setPointerCapture(e.pointerId);v.pause()});
+  box.addEventListener('pointermove',e=>{if(!d)return;const t=d[1]+(e.clientX-d[0])/Math.max(560,box.clientWidth*.75)*T;S.to(Math.min((t%T+T)%T,T-.02))});
+  const up=()=>{if(!d)return;d=null;S.end();if(!RM)setTimeout(()=>d||play(v),500)};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   new IntersectionObserver(([e])=>e.isIntersecting?RM||d||play(v):v.pause()).observe(box)}
 // ── 五個步驟
 {const cap=$('#cap');cap.innerHTML=MK.map(([a,b])=>`<li><button type="button">${a}</button><p><span>${b}</span></p></li>`).join('');steps($('#make'),$('#mv'),$$('li',cap),i=>'m/'+(i+1))}
