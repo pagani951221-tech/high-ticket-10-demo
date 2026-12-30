@@ -21,3 +21,7 @@ footer{background:var(--key);color:#fff;padding:clamp(70px,9vw,140px) var(--g) 3
 li,dd,figcaption{text-wrap-style:pretty}
 
 @media(min-width:901px){#cap p{max-width:15.6em}}
+
+/* 眼球剖面搬到暗房：影片變暗，字改淺色 */
+.eye{background:#0B0F11;color:#F2F4F3}
+@media(max-width:900px){.eye{background:#0B0F11}}
