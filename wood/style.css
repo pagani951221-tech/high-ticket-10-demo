@@ -21,3 +21,9 @@ footer{background:var(--ink);color:#EFE6DA;padding:clamp(70px,9vw,140px) var(--g
 .c{display:inline-block}
 
 li,dd,figcaption{text-wrap-style:pretty}
+
+/* 深色木工坊：影片變暗，壓在上面的字改淺色 */
+.hero,.make{background:#17110C;color:#F6EFE4}
+@media(max-width:900px){.hero{background:#17110C}}
+#cap button{color:#A8937D}#cap li.on button{color:#F6EFE4}
+@media(min-width:901px){.hero p{background:#17110C;padding:16px 20px;margin-left:-20px;border-radius:var(--r)}.hero .b{width:calc(15em + 40px)}}
