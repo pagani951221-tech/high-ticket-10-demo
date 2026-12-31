@@ -1,0 +1,8 @@
+犬藝匠寵物美容沙龍示範網站（嘿皮製作，非店家官方網站）
+
+店家資料：Google 地圖、臉書粉專、Instagram，2026-12-31 查；洗澡間隔天數是店家在臉書寫的建議
+沒有使用店家的照片或商標圖
+毛球、剪刀的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
+環境光：Poly Haven（CC0）
+字體：Chiron GoRound TC 昭源環方（Google Fonts，SIL OFL）
+平滑捲動：Lenis（MIT）

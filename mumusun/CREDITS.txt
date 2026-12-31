@@ -1,0 +1,7 @@
+木木三茶飲專販店示範網站（嘿皮製作，非店家官方網站）
+
+店家資料和菜單：Google 地圖上的菜單照片、店家臉書，2026-12-31 查；價錢以店裡為準
+沒有使用店家的照片或商標圖；杯子上的字是自己排的
+四杯飲料：用 Blender 5.2（Cycles）自己建模、算圖，示意用，不是店家的實際商品
+材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
+字型：Mumu Round＝源泉圓體 GenSenRounded 的子集（SIL OFL 1.1，依授權改名，全文見 fonts/MumuRound-OFL.txt）；Noto Sans TC（SIL OFL，Google Fonts）

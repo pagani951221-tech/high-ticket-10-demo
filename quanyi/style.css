@@ -1,0 +1,47 @@
+:root{--ink:#1C211C;--o:#F39A3D;--sage:#9BA487;--pa:#F5F5EF;--li:#DDE8D7;--gut:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{color-scheme:only light;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.8 "Chiron GoRound TC",system-ui,sans-serif;color:var(--ink);background:var(--pa);text-autospace:normal}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}img{display:block}ul{list-style:none;padding:0}fieldset{border:0;padding:0;min-width:0}
+h2{font-weight:900;font-size:clamp(40px,5.4vw,82px);line-height:1.12}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:#fff;padding:12px 18px}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:2.5px solid var(--ink);border-radius:14px;font-weight:700;text-decoration:none;background:none;transition:transform .12s,background-color .2s,color .2s}.btn:active{transform:translateY(2px)}.o{background:var(--o)}
+@media(hover:hover){.btn:hover{background:var(--ink);color:#fff}}
+header{position:absolute;z-index:4;right:var(--gut);top:22px;display:flex;justify-content:flex-end;align-items:flex-start;pointer-events:none}header a{pointer-events:auto}nav{display:flex;gap:6px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;text-decoration:none}@media(hover:hover){nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px}}
+.film{position:absolute;inset:0}.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero{position:relative;height:calc(100vh);height:calc(100svh);min-height:576px;overflow:clip;background:var(--sage)}#film{cursor:ew-resize;touch-action:pan-y;user-select:none}
+/* 店名直排，像路邊的直式招牌 */
+h1{position:absolute;z-index:2;left:var(--gut);top:50%;translate:0 -56%;display:grid;font-weight:900;font-size:min(11.6vw,24vh);line-height:1.02;pointer-events:none}
+.in{position:absolute;left:var(--gut);bottom:34px;font-weight:500;line-height:1.65;pointer-events:none}.in b{display:block;font-weight:900;font-size:26px}
+.cta{position:absolute;right:var(--gut);bottom:38px;display:flex;gap:12px}
+.hint{position:absolute;z-index:3;left:50%;bottom:42px;translate:112px 0;font-weight:500;font-size:17px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;white-space:nowrap}.hint.on{opacity:1;visibility:visible}.hint button{min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:6px}.hint.on button{pointer-events:auto}
+/* 項目：整排大字，選到的畫上橘色 */
+.svc{padding:clamp(72px,8vw,130px) var(--gut) 0}.top{display:flex;flex-wrap:wrap;gap:14px 60px;align-items:end}.top p{max-width:32em;padding-bottom:8px}
+.list{margin-top:clamp(20px,3vw,44px);border-bottom:2.5px solid var(--ink)}.list li{border-top:2.5px solid var(--ink)}.list button{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:4px 40px;width:100%;text-align:left;padding:clamp(14px,1.5vw,24px) 0}.list b{justify-self:start;font-weight:900;font-size:clamp(32px,4.6vw,74px);line-height:1.2;padding:0 .14em 0 0;background:linear-gradient(var(--o),var(--o)) 0 86%/0 .3em no-repeat;transition:background-size .32s cubic-bezier(.3,.7,.2,1)}.list [aria-pressed=true] b{background-size:100% .3em}.list span{font-weight:500}
+/* 排下次洗澡 */
+.next{padding:clamp(80px,9vw,150px) var(--gut) 0}.next .g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px clamp(30px,5vw,90px);margin-top:clamp(24px,3vw,48px)}
+.last{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-weight:700;margin-bottom:18px}.last input{font:inherit;color:inherit;min-height:50px;padding:0 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff}
+.wk,.ds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wk{font-weight:700;text-align:center;margin-bottom:6px}.ds button{position:relative;aspect-ratio:1.32;min-height:48px;border-radius:14px;background:#fff;font-weight:700;font-size:clamp(18px,1.7vw,26px);font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s}.ds small{position:absolute;left:0;right:0;top:3px;font-size:13px;line-height:1.3;font-weight:700}.ds button:has(small){padding-top:13px}.ds .k1{background:var(--o)}.ds .k2{background:#C3CEAC}.ds .past{background:none;color:#8B9087}.ds .k3{background:repeating-linear-gradient(-45deg,#D9DDCF 0 6px,#EDF0E6 6px 12px);color:#6C7266}.ds :disabled{cursor:default}.ds [aria-pressed=true]{background:var(--ink);color:#fff}@media(hover:hover){.ds button:not(:disabled):hover{box-shadow:inset 0 0 0 2.5px var(--ink)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-weight:500;font-size:17px}.key span::before{content:"";display:inline-block;width:20px;height:20px;border-radius:6px;margin-right:8px;vertical-align:-3px;background:var(--o)}.key .k2::before{background:#C3CEAC}.key .k3::before{background:repeating-linear-gradient(-45deg,#C6CBBA 0 4px,#EDF0E6 4px 8px)}
+.next .sum{align-self:start;background:var(--li);border-radius:22px;padding:clamp(20px,2.4vw,36px)}.sum .t{font-weight:900;font-size:clamp(38px,4.4vw,70px);line-height:1.2}#slip{margin:12px 0 18px;font-size:18px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}.sum .cta2{display:flex;flex-wrap:wrap;gap:10px}#ok{font-size:16px;margin-top:8px}#ok:empty{display:none}.fine{margin-top:18px;font-size:16px;line-height:1.7}
+/* 時間地點：剪好的尾巴 */
+.where{position:relative;margin-top:clamp(72px,8vw,130px);height:100vh;height:100svh;min-height:600px;max-height:940px;overflow:clip;background:var(--sage)}.l,.q{position:absolute;top:50%;translate:0 -50%}.l{left:var(--gut)}.q{right:var(--gut);text-align:right}.where p+p{margin-top:18px}.l p{font-weight:500}.where h2{font-size:clamp(38px,5vw,76px);margin-bottom:12px}.tm{font-weight:900;font-size:clamp(24px,2.5vw,38px);line-height:1.35}.ph{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:clamp(20px,1.7vw,26px);text-underline-offset:6px;text-decoration-thickness:2px}#wag{cursor:pointer}
+footer{padding:26px var(--gut) 34px;font-size:15.5px;background:var(--ink);color:#EDF0E8}footer p{max-width:60em}
+@media(min-width:901px){.hero .film::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(#BCC7A800,#BCC7A860 60%);pointer-events:none}}.cta .btn:not(.o):not(:hover){background:var(--pa)}
+@media(min-width:901px) and (min-aspect-ratio:17/10){.hero .film video,.hero .film img{object-position:50% 44%}}
+@media(min-width:901px) and (max-width:1360px){.hint{left:auto;right:var(--gut);translate:none;bottom:102px}}
+@media(max-width:900px){
+ header{top:auto;position:static;display:none}
+ .hero{--f:clamp(260px,100svh - 197px,min(76svh,620px));height:auto;min-height:0;padding-bottom:26px}.hero .film{position:relative;inset:auto;height:var(--f)}.film::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(#9BA48700,var(--sage));z-index:2;pointer-events:none}
+ h1{left:var(--gut);right:var(--gut);top:18px;translate:none;display:flex;justify-content:space-between;font-size:20vw}
+ .in{position:static;padding:8px var(--gut) 0}.cta{position:static;padding:18px var(--gut) 0;margin:0}.cta .btn{flex:1;padding:0 10px;white-space:nowrap}.hint{left:auto;right:var(--gut);translate:none;bottom:auto;top:calc(var(--f) - 38px);font-size:16px}
+ .list button{grid-template-columns:minmax(0,1fr);padding:16px 0}.next .g{grid-template-columns:minmax(0,1fr)}.wk,.ds{gap:4px}.ds button{aspect-ratio:auto;border-radius:12px}.sum .btn{flex:1;white-space:nowrap;padding:0 10px}
+ .where{height:auto;max-height:none;min-height:0;padding:0 var(--gut) 40px}.where .film{position:relative;inset:auto;margin:0 calc(var(--gut)*-1);height:min(64svh,520px)}.l,.q{position:static;translate:none;text-align:left}.q{margin-top:26px}.where h2 br,.tm br{display:none}.where h2{font-size:11vw}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+p,.d{text-wrap:pretty}
+
+li,dd,figcaption{text-wrap-style:pretty}
+
+

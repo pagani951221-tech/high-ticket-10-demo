@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>森髮型沙龍｜台中南區復興路（示範網站）</title><link rel="icon" href="data:,">
+<meta name="description" content="森髮型沙龍示範網站：台中市南區復興路二段 139 號。換髮色看看、照頭髮長度查燙髮和染髮價錢，也有假髮髮片。">
+<meta property="og:type" content="website"><meta property="og:title" content="森髮型沙龍｜台中南區復興路（示範網站）"><meta property="og:description" content="森髮型沙龍示範網站：台中市南區復興路二段 139 號。換髮色看看、照頭髮長度查燙髮和染髮價錢，也有假髮髮片。"><meta property="og:url" content="https://pagani951221-tech.github.io/high-ticket-10-demo/senhair/"><meta property="og:image" content="https://pagani951221-tech.github.io/high-ticket-10-demo/senhair/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="m/copper.webp" media="(min-width:901px)"><link rel="preload" as="image" href="m/copper-s.webp" media="(max-width:900px)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#price">跳到價目</a>
+<main>
+<section class="hero" id="top">
+  <div class="films" aria-hidden="true"></div>
+  <nav aria-label="頁面內容"><a href="#price">價目</a><a href="#piece">假髮髮片</a><a href="#visit">來店裡</a></nav>
+  <div class="t"><h1>森髮型<br>沙龍</h1>
+    <p><span class="c">台中南區復興路二段 139 號，</span><span class="c">每天 11:00–20:00。</span></p>
+    <p class="cta"><a class="btn" href="tel:0422608678">打 04-2260-8678</a><a class="tl" href="#price">查價目</a></p></div>
+  <div class="dye" role="group" aria-label="換髮色"><button aria-pressed="true"><img src="m/c-copper.webp" alt="" width="96" height="128"><span>橘棕</span></button><button aria-pressed="false"><img src="m/c-brown.webp" alt="" width="96" height="128"><span>深棕</span></button><button aria-pressed="false"><img src="m/c-red.webp" alt="" width="96" height="128"><span>紅</span></button><button aria-pressed="false"><img src="m/c-ash.webp" alt="" width="96" height="128"><span>淡紫灰</span></button></div>
+</section>
+<section class="price" id="price">
+  <div class="hd"><h2>燙髮、染髮價目</h2><p>照頭髮長度算。拉一下髮尾，或直接點價格，會加進下面的預約訊息。</p></div>
+  <div class="len">
+    <div class="cols" aria-hidden="true"><span>燙髮套餐</span><span>染髮套餐</span></div>
+    <div class="row" data-l="0"><button class="nm">短髮<small>大概在肩膀以上</small></button><button class="pr" data-s="燙髮套餐" aria-pressed="false" aria-label="短髮燙髮 2,500 元">2,500</button><button class="pr" data-s="染髮套餐" aria-pressed="false" aria-label="短髮染髮 2,000 元">2,000</button></div>
+    <div class="row" data-l="1"><button class="nm">中長髮<small>大概到鎖骨</small></button><button class="pr" data-s="燙髮套餐" aria-pressed="false" aria-label="中長髮燙髮 3,000 元">3,000</button><button class="pr" data-s="染髮套餐" aria-pressed="false" aria-label="中長髮染髮 2,500 元">2,500</button></div>
+    <div class="row" data-l="2"><button class="nm">長髮<small>大概到胸口</small></button><button class="pr" data-s="燙髮套餐" aria-pressed="false" aria-label="長髮燙髮 3,500 元">3,500</button><button class="pr" data-s="染髮套餐" aria-pressed="false" aria-label="長髮染髮 3,000 元">3,000</button></div>
+    <div class="row" data-l="3"><button class="nm">長到腰<small>比胸口長</small></button><button class="pr" data-s="燙髮套餐" aria-pressed="false" aria-label="長到腰燙髮 4,000 元">4,000</button><button class="pr" data-s="染髮套餐" aria-pressed="false" aria-label="長到腰染髮 3,500 元">3,500</button></div>
+    <canvas id="hair" role="img" aria-label="頭髮長度示意，從短髮到腰部"></canvas>
+    <input class="drag" id="drag" type="range" min="0" max="3" step=".01" value="2" aria-label="頭髮長度">
+  </div>
+  <p class="sum" id="sum" role="status"></p>
+  <div class="oth"><h3>洗髮、剪髮和護髮</h3><ul><li><button data-o="洗剪" data-p="400" aria-pressed="false"><span>洗剪</span><b>400</b></button></li><li><button data-o="單剪" data-p="300" aria-pressed="false"><span>單剪</span><b>300</b></button></li><li><button data-o="洗髮" data-p="300" aria-pressed="false"><span>洗髮</span><b>300</b></button></li><li><button data-o="頭皮去角質" data-p="350" aria-pressed="false"><span>去角質</span><b>350</b></button></li><li><button data-o="結構護髮" data-p="900" aria-pressed="false"><span>結構護髮</span><b>900</b></button></li><li><button data-o="縮毛矯正" data-p="500" aria-pressed="false"><span>縮毛矯正<small>燙捲時一起做，另外加</small></span><b>+500</b></button></li></ul>
+    <p>燙髮和染髮套餐已經包含洗剪、中後段護髮和頭皮隔離。特殊色要先問，過年前後會加價。價目整理自店家 2025 年 5 月放在 Google 地圖的價目表，頭髮算哪一種長度、實際多少錢，以現場為準。</p></div>
+</section>
+<section class="piece" id="piece">
+  <div class="hd"><h2>假髮髮片</h2><p>點你想改善的地方，會寫進預約訊息。</p></div>
+  <div class="spots"><button data-w="頭頂" aria-pressed="false"><b>頭頂</b><span>髮量少、看得到頭皮。</span></button><button data-w="髮際線" aria-pressed="false"><b>髮際線</b><span>瀏海或兩側比較薄。</span></button><button data-w="長度" aria-pressed="false"><b>長度</b><span>想直接變長，不等頭髮留。</span></button><button data-w="男生髮片" aria-pressed="false"><b>男生髮片</b><span>帶平常的髮型照片去，比較好討論。</span></button></div>
+</section>
+<section class="visit" id="visit">
+  <div class="desk" id="desk" role="img" aria-label="選到的髮色"></div>
+  <div class="in"><h2>來店裡</h2>
+    <p class="ad">台中市南區復興路二段 139 號</p>
+    <dl><div><dt>每天</dt><dd>11:00–20:00</dd></div></dl>
+    <p class="lk"><a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A3%AE%E9%AB%AE%E5%9E%8B%E6%B2%99%E9%BE%8D+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF%E4%BA%8C%E6%AE%B5139%E8%99%9F" target="_blank" rel="noopener">Google 地圖</a><a class="tl" href="https://www.instagram.com/senhairsalon/" target="_blank" rel="noopener">Instagram</a></p>
+    <div class="msg"><h3>預約訊息</h3><p id="slip"></p><p class="cta"><button class="btn" id="copy">複製訊息</button><a class="tl" href="tel:0422608678">打 04-2260-8678</a></p><p id="ok" role="status"></p></div>
+  </div>
+</section>
+</main>
+<footer><p>嘿皮製作的示範網站，非店家官方網站。店家資料整理自 Google 地圖（2026 年 12 月 31 日）。頭髮的動畫是電腦算圖，示意用，不是店家的作品。</p></footer>
+<script src="lenis.min.js"></script><script src="smooth.js"></script><script src="kit.js"></script><script src="film.js"></script><script src="site.js"></script>
+</body></html>

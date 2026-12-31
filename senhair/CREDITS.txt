@@ -1,0 +1,7 @@
+森髮型沙龍示範網站（嘿皮製作，非店家官方網站）
+
+店家資料：Google 地圖，2026-12-31 查；價目照店家放在 Google 地圖的價目表（照片日期 2025 年 5 月）
+沒有使用店家的照片或商標圖
+頭髮的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
+字體：Belleza、Chocolate Classical Sans（Google Fonts，SIL OFL）
+平滑捲動：Lenis（MIT）
