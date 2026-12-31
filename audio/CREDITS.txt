@@ -1,14 +1,13 @@
-頂端音響 示範網站
+音響擺位示範網站
 
 照片：Unsplash 免費授權，直接引用 images.unsplash.com，攝影：___atmos（1772475329864-e30a2f1278c0）；音樂：網頁即時合成
 其他字體：Google Fonts（SIL OFL）
 平滑捲動：Lenis（MIT）
 單體、彈簧、家具的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
 材質與環境光：Poly Haven（CC0）https://polyhaven.com/license
-店名、地址、電話：Google 地圖，2026-12-22 核對
 圖形、動畫與程式：自製
 
-照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用），不是店家作品
+照片版（s-photo.html）：全部是真的拍出來的照片，直接引用 Unsplash 的圖檔（Unsplash License，可商用）
 黑色的喇叭放在小桌子上，後面是灰白色的牆: https://images.unsplash.com/photo-1531104985437-603d6490e6d4
 喇叭近拍，看得到圓形的低音音盆: https://images.unsplash.com/photo-1545454675-3531b543be5d
 空的房間，整片木地板，沒有鋪地毯: https://images.unsplash.com/photo-1722603931789-aea8bd4f5d01
